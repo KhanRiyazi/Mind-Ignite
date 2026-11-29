@@ -1,0 +1,9 @@
+{
+  "name": "trainer-workspace",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Data analyst learning system and portfolio for GitHub Pages",
+  "scripts": { "test": "node scripts/test.js" },
+  "devDependencies": { "jsdom": "^25.0.0" },
+  "license": "MIT"
+}

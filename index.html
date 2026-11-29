@@ -1,0 +1,1324 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Rizwan Ali · STEM Trainer Workspace, Lucknow</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      box-sizing: border-box;
+      padding-top: env(safe-area-inset-top, 0px);
+      padding-bottom: env(safe-area-inset-bottom, 0px);
+      --bg: #f8f9fa;
+      --surface: #fff;
+      --text: #202124;
+      --muted: #5f6368;
+      --line: #dadce0;
+      --blue: #1a73e8;
+      --blueSoft: #e8f0fe;
+      --green: #188038;
+      --red: #d93025;
+      --yellow: #f9ab00;
+      --sh: 0 1px 3px rgba(60, 64, 67, .3), 0 4px 8px 3px rgba(60, 64, 67, .15);
+      color-scheme: light
+    }
+
+    @media (prefers-color-scheme:dark) {
+      :root:not([data-theme="light"]) {
+        --bg: #202124;
+        --surface: #2d2e31;
+        --text: #e8eaed;
+        --muted: #9aa0a6;
+        --line: #5f6368;
+        --blue: #8ab4f8;
+        --blueSoft: #3c4a63;
+        --green: #81c995;
+        --red: #f28b82;
+        --yellow: #fdd663;
+        --sh: 0 1px 3px rgba(0, 0, 0, .6);
+        color-scheme: dark
+      }
+    }
+
+    :root[data-theme="dark"] {
+      --bg: #202124;
+      --surface: #2d2e31;
+      --text: #e8eaed;
+      --muted: #9aa0a6;
+      --line: #5f6368;
+      --blue: #8ab4f8;
+      --blueSoft: #3c4a63;
+      --green: #81c995;
+      --red: #f28b82;
+      --yellow: #fdd663;
+      --sh: 0 1px 3px rgba(0, 0, 0, .6);
+      color-scheme: dark
+    }
+
+    html {
+      scroll-padding-top: env(safe-area-inset-top, 0px)
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: "Google Sans", Roboto, system-ui, sans-serif;
+      line-height: 1.5
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0 0 auto;
+      height: env(safe-area-inset-top, 0px);
+      background: var(--surface);
+      z-index: 30
+    }
+
+    button,
+    input {
+      font: inherit;
+      color: inherit
+    }
+
+    a {
+      color: var(--blue);
+      text-decoration: none
+    }
+
+    .top {
+      position: sticky;
+      top: env(safe-area-inset-top, 0px);
+      z-index: 20;
+      background: var(--surface);
+      border-bottom: 1px solid var(--line);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 8px 16px
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 20px;
+      white-space: nowrap
+    }
+
+    .dots i {
+      display: inline-block;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      margin-right: 2px
+    }
+
+    .search {
+      flex: 1;
+      max-width: 620px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--bg);
+      border-radius: 99px;
+      padding: 0 16px;
+      border: 1px solid transparent
+    }
+
+    .search:focus-within {
+      background: var(--surface);
+      box-shadow: var(--sh)
+    }
+
+    .search input {
+      flex: 1;
+      border: 0;
+      background: none;
+      padding: 11px 0;
+      outline: 0;
+      min-width: 0
+    }
+
+    .ib {
+      border: 0;
+      background: none;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      cursor: pointer;
+      font-size: 18px
+    }
+
+    .ib:hover {
+      background: var(--blueSoft)
+    }
+
+    .shell {
+      display: flex;
+      min-height: calc(100vh - 58px)
+    }
+
+    .rail {
+      width: 232px;
+      padding: 12px 8px;
+      position: sticky;
+      top: calc(58px + env(safe-area-inset-top, 0px));
+      align-self: flex-start;
+      flex-shrink: 0
+    }
+
+    .rail a {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 10px 20px;
+      border-radius: 0 99px 99px 0;
+      color: var(--text);
+      font-size: 14px;
+      font-weight: 500
+    }
+
+    .rail a:hover {
+      background: var(--blueSoft)
+    }
+
+    .rail a.on {
+      background: var(--blueSoft);
+      color: var(--blue)
+    }
+
+    main {
+      flex: 1;
+      min-width: 0;
+      padding: 20px 24px 60px;
+      max-width: 1100px
+    }
+
+    h1 {
+      font-size: 28px;
+      font-weight: 400;
+      margin: 4px 0 4px
+    }
+
+    h2 {
+      font-size: 18px;
+      font-weight: 500;
+      margin: 26px 0 10px
+    }
+
+    .sub {
+      color: var(--muted);
+      margin: 0 0 16px
+    }
+
+    .chips {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap
+    }
+
+    .chip {
+      border: 1px solid var(--line);
+      background: var(--surface);
+      border-radius: 8px;
+      padding: 6px 14px;
+      font-size: 13px;
+      cursor: pointer
+    }
+
+    .chip:hover {
+      background: var(--blueSoft)
+    }
+
+    .chip.on {
+      background: var(--blueSoft);
+      color: var(--blue);
+      border-color: var(--blue)
+    }
+
+    .kpis {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 12px
+    }
+
+    .kpi {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 14px 16px
+    }
+
+    .kpi b {
+      font-size: 28px;
+      font-weight: 400;
+      display: block
+    }
+
+    .kpi span {
+      font-size: 12px;
+      color: var(--muted)
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      gap: 16px
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      overflow: hidden;
+      cursor: pointer;
+      transition: box-shadow .2s, transform .2s;
+      animation: up .4s both
+    }
+
+    .card:hover,
+    .card:focus-visible {
+      box-shadow: var(--sh);
+      transform: translateY(-2px);
+      outline: 0
+    }
+
+    @keyframes up {
+      from {
+        opacity: 0;
+        transform: translateY(10px)
+      }
+    }
+
+    .shot {
+      position: relative;
+      aspect-ratio: 16/10;
+      background: var(--line)
+    }
+
+    .shot img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block
+    }
+
+    .acts {
+      position: absolute;
+      left: 8px;
+      right: 8px;
+      bottom: 8px;
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap
+    }
+
+    .b {
+      border: 0;
+      border-radius: 99px;
+      padding: 6px 12px;
+      font-size: 12px;
+      font-weight: 500;
+      cursor: pointer;
+      background: rgba(255, 255, 255, .96);
+      color: #202124;
+      display: inline-flex;
+      gap: 4px;
+      align-items: center;
+      text-decoration: none;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, .35)
+    }
+
+    .b:hover {
+      filter: brightness(.93)
+    }
+
+    .b.live {
+      background: #188038;
+      color: #fff
+    }
+
+    .b.pri {
+      background: var(--blue);
+      color: #fff
+    }
+
+    .b.off {
+      background: var(--line);
+      color: var(--muted);
+      cursor: not-allowed;
+      box-shadow: none
+    }
+
+    .b.flat {
+      background: var(--surface);
+      color: var(--blue);
+      border: 1px solid var(--line);
+      box-shadow: none
+    }
+
+    .cb {
+      padding: 12px 14px 14px
+    }
+
+    .cb h3 {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 500
+    }
+
+    .cb p {
+      margin: 2px 0 8px;
+      color: var(--muted);
+      font-size: 13px
+    }
+
+    .tag {
+      font-size: 11px;
+      padding: 2px 8px;
+      border-radius: 99px;
+      background: var(--bg);
+      border: 1px solid var(--line);
+      color: var(--muted);
+      margin-right: 4px
+    }
+
+    .ok {
+      color: var(--green)
+    }
+
+    .bad {
+      color: var(--red)
+    }
+
+    .mut {
+      color: var(--muted)
+    }
+
+    .meta {
+      display: none;
+      border-top: 1px dashed var(--line);
+      margin-top: 10px;
+      padding-top: 10px;
+      font-size: 13px
+    }
+
+    .card.open .meta {
+      display: block
+    }
+
+    .meta .row {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-top: 8px
+    }
+
+    .kv {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4px 12px
+    }
+
+    .kv span {
+      color: var(--muted)
+    }
+
+    .year {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin: 26px 0 12px;
+      font-size: 22px
+    }
+
+    .year::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: var(--line)
+    }
+
+    .year small {
+      font-size: 13px;
+      color: var(--muted)
+    }
+
+    .crumb {
+      font-size: 13px;
+      color: var(--muted);
+      margin-bottom: 8px
+    }
+
+    .det {
+      display: grid;
+      grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+      gap: 20px
+    }
+
+    .frame {
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      overflow: hidden;
+      background: var(--surface)
+    }
+
+    .frame .bar {
+      display: flex;
+      gap: 6px;
+      align-items: center;
+      padding: 8px 12px;
+      background: var(--bg);
+      font-size: 12px;
+      color: var(--muted)
+    }
+
+    .frame img {
+      width: 100%;
+      display: block
+    }
+
+    .tabs {
+      display: flex;
+      border-bottom: 1px solid var(--line);
+      margin: 16px 0 12px;
+      overflow-x: auto
+    }
+
+    .tab {
+      border: 0;
+      background: none;
+      padding: 10px 16px;
+      cursor: pointer;
+      color: var(--muted);
+      border-bottom: 3px solid transparent;
+      white-space: nowrap
+    }
+
+    .tab.on {
+      color: var(--blue);
+      border-color: var(--blue)
+    }
+
+    pre {
+      background: #1e1f22;
+      color: #e8eaed;
+      padding: 12px;
+      border-radius: 10px;
+      overflow-x: auto;
+      font-size: 12.5px;
+      margin: 8px 0
+    }
+
+    .pipe {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      flex-wrap: wrap;
+      margin: 8px 0
+    }
+
+    .pipe i {
+      font-style: normal;
+      border: 1px solid var(--line);
+      border-radius: 99px;
+      padding: 4px 12px;
+      font-size: 13px
+    }
+
+    .agent {
+      background: var(--blueSoft);
+      border-radius: 16px;
+      padding: 16px;
+      display: flex;
+      gap: 12px;
+      align-items: flex-start
+    }
+
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 24px;
+      transform: translateX(-50%) translateY(80px);
+      background: #323232;
+      color: #fff;
+      padding: 10px 20px;
+      border-radius: 8px;
+      transition: .3s;
+      z-index: 40;
+      font-size: 14px
+    }
+
+    .toast.show {
+      transform: translateX(-50%)
+    }
+
+    .lb {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, .8);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 60
+    }
+
+    .lb.show {
+      display: flex
+    }
+
+    .lbc {
+      max-width: 900px;
+      width: 100%
+    }
+
+    .lbc img {
+      width: 100%;
+      border-radius: 12px;
+      display: block
+    }
+
+    .prof {
+      display: flex;
+      gap: 20px;
+      align-items: center;
+      flex-wrap: wrap;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      padding: 20px;
+      margin-bottom: 16px
+    }
+
+    .av {
+      width: 84px;
+      height: 84px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #4285f4, #34a853);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-size: 34px;
+      font-weight: 500
+    }
+
+    .soc {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+      gap: 12px
+    }
+
+    .soc .kpi {
+      display: flex;
+      flex-direction: column;
+      gap: 8px
+    }
+
+    .pbar {
+      height: 6px;
+      border-radius: 9px;
+      background: var(--line);
+      overflow: hidden;
+      margin-top: 6px
+    }
+
+    .pbar i {
+      display: block;
+      height: 100%;
+      background: var(--blue)
+    }
+
+    details {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 10px 14px;
+      margin: 8px 0
+    }
+
+    summary {
+      cursor: pointer;
+      font-weight: 500
+    }
+
+    .warn {
+      background: #fef7e0;
+      color: #3c4043;
+      border-left: 4px solid var(--yellow);
+      padding: 12px 14px;
+      border-radius: 8px;
+      margin: 12px 0;
+      font-size: 14px
+    }
+
+    @media (max-width:820px) {
+      .shell {
+        display: block
+      }
+
+      .rail {
+        position: fixed;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        top: auto;
+        width: auto;
+        display: flex;
+        justify-content: flex-start;
+        overflow-x: auto;
+        background: var(--surface);
+        border-top: 1px solid var(--line);
+        z-index: 25;
+        padding: 4px 4px calc(4px + env(safe-area-inset-bottom, 0px))
+      }
+
+      .rail a {
+        flex-shrink: 0;
+        flex-direction: column;
+        gap: 0;
+        padding: 6px 8px;
+        border-radius: 12px;
+        font-size: 11px
+      }
+
+      main {
+        padding: 16px 14px 90px
+      }
+
+      .det {
+        grid-template-columns: 1fr
+      }
+
+      .logo span.t {
+        display: none
+      }
+    }
+
+    @media (prefers-reduced-motion:reduce) {
+      * {
+        animation: none !important;
+        transition: none !important
+      }
+    }
+
+    /* ===== v2: hero, analytics, entrepreneur path, mentor ===== */
+    .hero{background:linear-gradient(135deg,var(--blueSoft),var(--surface));border:1px solid var(--line);border-radius:20px;padding:28px 24px;margin-bottom:18px}
+    .hero h1{font-size:30px;margin:0 0 6px}.hero p{margin:0 0 14px;color:var(--muted);max-width:640px}
+    .cta{display:flex;gap:10px;flex-wrap:wrap}
+    .hb{display:flex;align-items:center;gap:8px;margin:6px 0;font-size:13px}.hb i{display:block;height:12px;border-radius:6px;background:var(--blue);min-width:4px}.hb span{width:110px;color:var(--muted);flex-shrink:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+    .stage{background:var(--surface);border:1px solid var(--line);border-left:6px solid var(--blue);border-radius:12px;padding:14px 16px;margin-bottom:12px}
+    .stage h3{margin:0 0 4px;font-size:16px;font-weight:500}.stage p{margin:2px 0 8px;font-size:14px}
+    .stage .duty{background:var(--blueSoft);border-radius:8px;padding:6px 10px;font-size:13px;margin-bottom:8px}
+    .fab{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:40;border:0;border-radius:99px;background:var(--blue);color:var(--bg);padding:14px 20px;font-weight:700;cursor:pointer;box-shadow:var(--sh)}
+    .fab:hover{filter:brightness(1.08)}
+    .mp{position:fixed;right:16px;bottom:calc(76px + env(safe-area-inset-bottom,0px));z-index:41;width:min(470px,calc(100vw - 32px));max-height:min(680px,calc(100vh - 120px));overflow:auto;background:var(--surface);border:1px solid var(--line);border-radius:18px;box-shadow:var(--sh);padding:14px 16px;display:none}
+    .mp.show{display:block;animation:up .25s both}
+    .mp h3{margin:10px 0 4px;font-size:15px;font-weight:500}.mp p,.mp li{font-size:13.5px;margin:3px 0}.mp ul{padding-left:18px;margin:4px 0}
+    .mp pre{white-space:pre-wrap;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:8px;font-size:12.5px;margin:6px 0}
+    .mp label{display:flex;gap:8px;align-items:flex-start;font-size:13.5px;margin:5px 0}
+    .mp .st{border-left:4px solid var(--blue);padding:2px 0 2px 10px;margin:8px 0}
+    .mp .nx{background:var(--blueSoft);border-radius:12px;padding:10px 12px;margin:8px 0}
+    .mp input[type=text]{width:100%;border:1px solid var(--line);background:var(--bg);border-radius:8px;padding:8px 10px}
+    .lv{background:var(--surface);border:1px solid var(--line);border-top:5px solid var(--blue);border-radius:12px;padding:14px 16px;margin-bottom:12px}
+    .lv h3{margin:0 0 4px;font-size:16px;font-weight:500}.lv p{margin:2px 0 8px;font-size:14px}
+    .mm{width:100%;height:auto;background:var(--surface);border:1px solid var(--line);border-radius:16px}
+    .mm text{font-family:inherit;fill:var(--text);font-size:12px}.mm .bn{cursor:pointer}.mm .bn text{fill:#fff;font-weight:700;font-size:13px}.mm .bn:hover rect,.mm .bn.sel rect{stroke:var(--text);stroke-width:3}
+    .hm{display:grid;grid-template-columns:repeat(auto-fill,minmax(26px,1fr));gap:5px;max-width:560px;margin:10px 0}
+    .hm a{aspect-ratio:1;border-radius:6px;background:var(--line);display:grid;place-items:center;font-size:10px;color:var(--text);opacity:.85}
+    .hm a.d{background:var(--green);color:#fff;opacity:1}.hm a.t{outline:2px solid var(--blue)}.hm a.s{outline:3px solid var(--text)}
+    .task{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:8px 0}.task small{color:var(--muted)}
+    .rc{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 14px;display:flex;flex-direction:column;gap:6px}.rc.hid{display:none}
+    .kd{font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--blue);font-weight:700}
+    .big{width:100%;max-width:520px;border:1px solid var(--line);background:var(--surface);border-radius:99px;padding:11px 18px;margin:6px 0}
+    .jv{position:relative;overflow:hidden;border-radius:22px;padding:30px 24px;margin-bottom:18px;color:#e6f7ff;background:radial-gradient(circle at 85% 20%,#0b3a55 0,#06131f 55%,#03080d 100%);border:1px solid #1b6f94;box-shadow:0 0 28px rgba(0,190,255,.25)}
+    .jv::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(0,200,255,.05) 0 1px,transparent 1px 4px);pointer-events:none}
+    .jv h1{font-size:30px;margin:0 0 6px;color:#fff;letter-spacing:.5px;position:relative}.jv p{margin:0 0 12px;color:#9fd8ee;max-width:620px;position:relative}
+    .jv .st{font-family:ui-monospace,Consolas,monospace;font-size:13px;color:#4fe0ff;margin:0 0 10px;position:relative}
+    .jv .st::after{content:"▌";animation:bl 1s steps(2) infinite}
+    .jv .b{background:rgba(0,190,255,.12);border:1px solid #1b9fcf;color:#d7f6ff}.jv .b.pri{background:#00b8ff;color:#00131c;border-color:#00b8ff}
+    .reactor{position:absolute;right:22px;top:50%;width:150px;height:150px;margin-top:-75px;border-radius:50%;border:3px solid #4fe0ff;box-shadow:0 0 30px #00d4ff,inset 0 0 30px #00d4ff;display:grid;place-items:center;opacity:.9}
+    .reactor i{position:absolute;border-radius:50%;border:2px dashed #4fe0ff;animation:sp 14s linear infinite}
+    .reactor i:nth-child(1){inset:14px}.reactor i:nth-child(2){inset:34px;animation-direction:reverse;animation-duration:9s;border-style:solid;border-color:#1b9fcf}
+    .reactor b{width:34px;height:34px;border-radius:50%;background:#e9fbff;box-shadow:0 0 28px 8px #00d4ff}
+    .hs{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:10px;margin:14px 0;position:relative}
+    .hs div{border:1px solid #1b6f94;border-radius:10px;padding:8px 10px;background:rgba(0,40,60,.55)}.hs b{display:block;font-size:22px;color:#fff;font-weight:500}.hs span{font-size:11px;color:#7fc6df}
+    @keyframes sp{to{transform:rotate(360deg)}}@keyframes bl{50%{opacity:0}}
+    @media (max-width:640px){.reactor{display:none}}@media (prefers-reduced-motion:reduce){.reactor i,.jv .st::after{animation:none}}
+    .mk{width:100%;min-height:110px;border:1px solid var(--line);background:var(--surface);border-radius:12px;padding:10px;font-family:ui-monospace,Consolas,monospace;font-size:12.5px}
+    .ch{width:100%;height:auto;background:var(--surface);border:1px solid var(--line);border-radius:12px;margin:10px 0}.ch text{fill:var(--muted);font-size:11px}
+    .tabs2{display:flex;gap:6px;flex-wrap:wrap;margin:12px 0}.tabs2 .chip{padding:7px 14px}
+    .fm{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin:10px 0}.fm label{font-size:12px;color:var(--muted);display:flex;flex-direction:column;gap:3px}
+    .fm input,.fm select{border:1px solid var(--line);background:var(--surface);border-radius:8px;padding:8px 10px;color:var(--text)}
+    .tb{width:100%;border-collapse:collapse;font-size:13px}.tb td,.tb th{padding:6px 8px;border-bottom:1px solid var(--line);text-align:right}.tb th:first-child,.tb td:first-child{text-align:left}
+    .q{border-left:5px solid var(--yellow);background:var(--surface);border:1px solid var(--line);border-left-width:5px;border-radius:12px;padding:12px 14px;margin:10px 0}
+    .good{color:var(--green)}.warn{color:var(--yellow)}
+
+    /* ===== v6: calmer layout, fewer buttons, no overlap ===== */
+    .jv{display:grid;grid-template-columns:minmax(0,1fr) 150px;gap:24px;align-items:center}
+    .jv .jt{min-width:0}.jv .reactor{position:relative;right:auto;top:auto;margin:0;justify-self:center}
+    .jv .hs{grid-template-columns:repeat(4,minmax(0,1fr))}
+    .jv .cta{display:flex;gap:10px;flex-wrap:wrap}
+    @media (max-width:760px){.jv{grid-template-columns:1fr}.jv .reactor{display:none}.jv .hs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+    a.shot{display:block;position:relative}
+    .card{cursor:default}.card h3 a{color:var(--text)}.card h3 a:hover{color:var(--blue)}
+    .row2{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+    main{padding-bottom:110px}
+  </style>
+</head>
+
+<body>
+  <header class="top">
+    <div class="logo"><span class="dots"><i style="background:#4285f4"></i><i style="background:#ea4335"></i><i
+          style="background:#fbbc04"></i><i style="background:#34a853"></i></span><span class="t">Trainer
+        Workspace</span></div>
+    <label class="search"><span aria-hidden="true">🔍</span><input id="q" type="search"
+        placeholder="Search projects, or ask: “live”, “failing”, “python”…" aria-label="Search"></label>
+    <a class="b pri" id="rs" href="resume/Rizwan-Ali-Resume.pdf" target="_blank" rel="noopener">📄 Resume</a>
+    <button class="ib" id="theme" title="Toggle theme" aria-label="Toggle theme">🌓</button>
+  </header>
+  <div class="shell">
+    <nav class="rail" id="rail" aria-label="Main">
+      <a href="#/home" data-r="home">🏠 <span>Home</span></a>
+      <a href="#/plan" data-r="plan">📅 <span>Day by day</span></a>
+      <a href="#/map" data-r="map">🗺️ <span>Mind map</span></a>
+      <a href="#/library" data-r="library">📚 <span>Library</span></a>
+      <a href="#/markets" data-r="markets">💹 <span>Markets</span></a>
+      <a href="#/stem" data-r="stem">🔬 <span>STEM</span></a>
+      <a href="#/timeline" data-r="timeline">🗂️ <span>Projects</span></a>
+      <a href="#/path" data-r="path">🚀 <span>Founder path</span></a>
+      <a href="#/analytics" data-r="analytics">📈 <span>Analytics</span></a>
+      <a href="#/connect" data-r="connect">🔗 <span>Connect</span></a>
+    </nav>
+    <main id="view" tabindex="-1"></main>
+  </div>
+  <div class="lb" id="lb" data-close>
+    <div class="lbc"><img id="lbi" alt="">
+      <div class="chips" style="justify-content:center;margin-top:10px"><button class="b" data-close>Close</button>
+      </div>
+    </div>
+  </div>
+  <button class="fab" id="fab" data-m="toggle" aria-expanded="false" aria-controls="mp">🧭 Mentor</button>
+  <aside class="mp" id="mp" role="dialog" aria-label="AI mentor"></aside>
+  <div class="toast" id="toast" role="status"></div>
+
+  <script>
+/* ===== RESOURCE LIBRARY: edit the rows below to add links. Search for "const LIB" =====
+    Row: [title, url, kind, branch, by]
+   kind: video | blog | course | practice | data | book | tool
+   branch: 0 Spreadsheets, 1 Python, 2 pandas, 3 SQL, 4 Statistics, 5 Visualization, 6 Projects and data, 7 Career */
+const BRANCHES = ["Spreadsheets", "Python", "pandas and cleaning", "SQL", "Statistics", "Visualization and BI", "Projects and data", "Career"];
+const LEAVES = [["Clean data", "Pivot tables", "Formulas", "Charts"], ["Variables", "Loops", "Functions", "Files and CSV"], ["DataFrames", "groupby", "Missing values", "Merge"], ["SELECT", "JOIN", "GROUP BY", "Window functions"], ["Mean and spread", "Correlation", "Sampling", "A/B tests"], ["Chart choice", "Dashboards", "Storytelling", "Power BI"], ["Find data", "Ask a question", "Analyse", "Publish"], ["Resume", "Portfolio", "Interviews", "Network"]];
+const LIB = [
+  ["Google Data Analytics Certificate", "https://www.coursera.org/professional-certificates/google-data-analytics", "course", 0, "Google"],
+  ["Google Sheets help", "https://support.google.com/docs/", "tool", 0, "Google"],
+  ["Microsoft Excel help", "https://support.microsoft.com/excel", "tool", 0, "Microsoft"],
+  ["Alex The Analyst", "https://www.youtube.com/@AlexTheAnalyst", "video", 0, "YouTube"],
+  ["ExcelIsFun", "https://www.youtube.com/@excelisfun", "video", 0, "YouTube"],
+  ["Kaggle Learn: Python", "https://www.kaggle.com/learn/python", "course", 1, "Kaggle"],
+  ["Official Python tutorial", "https://docs.python.org/3/tutorial/", "book", 1, "python.org"],
+  ["CS50P: Python", "https://cs50.harvard.edu/python/", "course", 1, "Harvard"],
+  ["Automate the Boring Stuff", "https://automatetheboringstuff.com/", "book", 1, "Al Sweigart"],
+  ["Real Python", "https://realpython.com/", "blog", 1, "Real Python"],
+  ["freeCodeCamp", "https://www.youtube.com/@freecodecamp", "video", 1, "YouTube"],
+  ["Corey Schafer", "https://www.youtube.com/@coreyms", "video", 1, "YouTube"],
+  ["Kaggle Learn: Pandas", "https://www.kaggle.com/learn/pandas", "course", 2, "Kaggle"],
+  ["pandas getting started", "https://pandas.pydata.org/docs/getting_started/intro_tutorials/", "tool", 2, "pandas.pydata.org"],
+  ["Kaggle Learn: Data Cleaning", "https://www.kaggle.com/learn/data-cleaning", "course", 2, "Kaggle"],
+  ["Python for Data Analysis (free book)", "https://wesmckinney.com/book/", "book", 2, "Wes McKinney"],
+  ["Data School", "https://www.dataschool.io/", "blog", 2, "Kevin Markham"],
+  ["Keith Galli", "https://www.youtube.com/@KeithGalli", "video", 2, "YouTube"],
+  ["SQLBolt", "https://sqlbolt.com/", "practice", 3, "SQLBolt"],
+  ["Mode SQL tutorial", "https://mode.com/sql-tutorial", "course", 3, "Mode"],
+  ["Kaggle Learn: Intro to SQL", "https://www.kaggle.com/learn/intro-to-sql", "course", 3, "Kaggle"],
+  ["Kaggle Learn: Advanced SQL", "https://www.kaggle.com/learn/advanced-sql", "course", 3, "Kaggle"],
+  ["DataLemur", "https://datalemur.com/", "practice", 3, "DataLemur"],
+  ["HackerRank SQL", "https://www.hackerrank.com/domains/sql", "practice", 3, "HackerRank"],
+  ["LeetCode database problems", "https://leetcode.com/problemset/database/", "practice", 3, "LeetCode"],
+  ["Luke Barousse", "https://www.youtube.com/@LukeBarousse", "video", 3, "YouTube"],
+  ["Khan Academy: Statistics", "https://www.khanacademy.org/math/statistics-probability", "course", 4, "Khan Academy"],
+  ["StatQuest", "https://www.youtube.com/@statquest", "video", 4, "YouTube"],
+  ["3Blue1Brown", "https://www.youtube.com/@3blue1brown", "video", 4, "YouTube"],
+  ["Seeing Theory", "https://seeing-theory.brown.edu/", "tool", 4, "Brown University"],
+  ["Think Stats (free book)", "https://greenteapress.com/wp/think-stats-2e/", "book", 4, "Allen Downey"],
+  ["OpenIntro Statistics", "https://www.openintro.org/book/os/", "book", 4, "OpenIntro"],
+  ["Kaggle Learn: Data Visualization", "https://www.kaggle.com/learn/data-visualization", "course", 5, "Kaggle"],
+  ["Matplotlib tutorials", "https://matplotlib.org/stable/tutorials/", "tool", 5, "matplotlib.org"],
+  ["Seaborn example gallery", "https://seaborn.pydata.org/examples/", "tool", 5, "seaborn.pydata.org"],
+  ["Looker Studio", "https://lookerstudio.google.com/", "tool", 5, "Google"],
+  ["Power BI learning", "https://learn.microsoft.com/power-bi/", "course", 5, "Microsoft"],
+  ["Tableau Public", "https://public.tableau.com/", "tool", 5, "Tableau"],
+  ["Storytelling with Data", "https://www.storytellingwithdata.com/blog", "blog", 5, "Cole Knaflic"],
+  ["FlowingData", "https://flowingdata.com/", "blog", 5, "Nathan Yau"],
+  ["From Data to Viz", "https://www.data-to-viz.com/", "tool", 5, "data-to-viz.com"],
+  ["Open Government Data India", "https://data.gov.in/", "data", 6, "Govt of India"],
+  ["Kaggle datasets", "https://www.kaggle.com/datasets", "data", 6, "Kaggle"],
+  ["Our World in Data", "https://ourworldindata.org/", "data", 6, "OWID"],
+  ["Google Dataset Search", "https://datasetsearch.research.google.com/", "data", 6, "Google"],
+  ["UCI Machine Learning Repository", "https://archive.ics.uci.edu/", "data", 6, "UCI"],
+  ["Kaggle competitions", "https://www.kaggle.com/competitions", "practice", 6, "Kaggle"],
+  ["GitHub Pages docs", "https://docs.github.com/pages", "tool", 6, "GitHub"],
+  ["Ken Jee", "https://www.youtube.com/@KenJee_ds", "video", 6, "YouTube"],
+  ["Data Professor", "https://www.youtube.com/@DataProfessor", "video", 6, "YouTube"],
+  ["codebasics", "https://www.youtube.com/@codebasics", "video", 6, "YouTube"],
+  ["Krish Naik", "https://www.youtube.com/@krishnaik06", "video", 6, "YouTube"],
+  ["Tina Huang", "https://www.youtube.com/@TinaHuang1", "video", 7, "YouTube"],
+  ["LinkedIn Jobs", "https://www.linkedin.com/jobs/", "tool", 7, "LinkedIn"],
+  ["Naukri", "https://www.naukri.com/", "tool", 7, "Naukri"],
+  ["Analytics Vidhya blog", "https://www.analyticsvidhya.com/blog/", "blog", 7, "Analytics Vidhya"],
+  ["KDnuggets", "https://www.kdnuggets.com/", "blog", 7, "KDnuggets"],
+  ["Towards Data Science", "https://towardsdatascience.com/", "blog", 7, "Medium"],
+  ["Kaggle discussions", "https://www.kaggle.com/discussions", "blog", 7, "Kaggle"],
+  ["Stack Overflow Developer Survey", "https://survey.stackoverflow.co/", "data", 6, "Stack Overflow"],
+  ["TIOBE Index (language popularity)", "https://www.tiobe.com/tiobe-index/", "data", 6, "TIOBE"],
+  ["GitHub Octoverse", "https://octoverse.github.com/", "data", 6, "GitHub"],
+  ["NASSCOM (Indian IT industry)", "https://nasscom.in/", "data", 6, "NASSCOM"],
+  ["Zerodha Varsity", "https://zerodha.com/varsity/", "course", 6, "Zerodha"],
+  ["SEBI Investor website", "https://investor.sebi.gov.in/", "tool", 6, "SEBI"]
+].map(r => ({ t: r[0], u: r[1], k: r[2], b: r[3], by: r[4] }));
+
+  </script>
+  <script>
+    /* ============ CONFIG ============ */
+    const SHEET_URL = "https://docs.google.com/spreadsheets/d/1Tm3WPegoojhmrhHT1HLZY0hcANIZSIRDo1gBtJl6bKY/edit?gid=1356368271#gid=1356368271"; // paste your Google Sheet link here
+    const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzndLHC5BZeBP8hrk0aFJpmIhHryrgzZLDa43OKolgD_3Upm8K77CcLpUXApmN3jDXgLQ/exec"; // paste your Apps Script web-app URL; sample data is used when empty
+    const SAMPLE = [
+      { name: "agentic-ai-dashboard", desc: "Workspace-style dashboard with AI agent task cards.", created: "2025-11-05", updated: "2026-11-20", lang: "JavaScript", stars: 41, commits: 305, ci: "passing", live: "#", url: "#", topics: ["ai", "agents", "ui"], pin: 1, tricks: ["Event delegation", "Hash router", "CSS variables"] },
+      { name: "cicd-kpi-tracker", desc: "Tracks build, deploy and failure KPIs from GitHub Actions.", created: "2025-02-18", updated: "2026-09-14", lang: "Python", stars: 22, commits: 240, ci: "passing", live: "#", url: "#", topics: ["ci", "cd", "kpi"], pin: 1, tricks: ["GitHub Actions", "Apps Script JSON API", "Reduce for KPIs"] },
+      { name: "smart-attendance", desc: "QR attendance system with a Google Sheets backend.", created: "2023-08-12", updated: "2026-10-02", lang: "JavaScript", stars: 14, commits: 182, ci: "passing", live: "#", url: "#", topics: ["appscript", "sheets"], pin: 1, tricks: ["fetch + async/await", "QR generation", "Sheet as database"] },
+      { name: "resume-builder", cat: "STEM", desc: "One-click resume generator exporting to PDF.", created: "2024-09-30", updated: "2026-02-17", lang: "JavaScript", stars: 17, commits: 97, ci: "passing", live: "#", url: "#", topics: ["pdf", "tools"], tricks: ["Template literals", "@media print", "DOM to PDF"] },
+      { name: "college-erp-lite", desc: "Student, fees and results portal.", created: "2024-03-09", updated: "2026-05-01", lang: "HTML/CSS", stars: 9, commits: 131, ci: "none", live: "#", url: "#", topics: ["erp", "bootstrap"], tricks: ["Bootstrap grid", "Form validation", "LocalStorage cache"] },
+      { name: "weather-notes", desc: "Notes app with a live weather widget.", created: "2023-11-21", updated: "2025-01-10", lang: "JavaScript", stars: 3, commits: 48, ci: "failing", live: "", url: "#", topics: ["api"], tricks: ["Public API", "Debounce", "Error handling"] }];
+    const $ = s => document.querySelector(s);
+    const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+    const fmt = d => new Date(d).toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" });
+    let data = [], tab = "overview", RES = { Learning: [], Blogs: [], Videos: [], Kaggle: [] };
+
+    /* ============ HELPERS ============ */
+    function shot(r) {
+      const h = [...r.name].reduce((a, c) => a + c.charCodeAt(0), 0) % 360;
+      if (r.shot) return r.shot;
+      const s = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="hsl(${h},75%,58%)"/><stop offset="1" stop-color="hsl(${(h + 60) % 360},70%,40%)"/></linearGradient></defs><rect width="640" height="400" fill="url(#g)"/><rect x="24" y="24" width="592" height="352" rx="14" fill="#fff" opacity=".93"/><rect x="24" y="24" width="592" height="34" rx="14" fill="#e8ecf6"/><circle cx="46" cy="41" r="5" fill="#f87171"/><circle cx="62" cy="41" r="5" fill="#fbbf24"/><circle cx="78" cy="41" r="5" fill="#4ade80"/><rect x="48" y="84" width="260" height="20" rx="8" fill="hsl(${h},60%,35%)"/><rect x="48" y="118" width="420" height="10" rx="5" fill="#cbd2e3"/><rect x="48" y="180" width="170" height="150" rx="12" fill="hsl(${h},70%,88%)"/><rect x="236" y="180" width="170" height="150" rx="12" fill="hsl(${h},70%,92%)"/><rect x="424" y="180" width="170" height="150" rx="12" fill="hsl(${h},70%,86%)"/></svg>`;
+      return "data:image/svg+xml;charset=utf-8," + encodeURIComponent(s)
+    }
+    const score = r => Math.round(r.stars * 2 + r.commits / 8 + Math.max(0, 24 - (Date.now() - new Date(r.updated)) / 2.6e9) + (r.live ? 15 : 0) + (r.ci === "passing" ? 10 : 0) + (r.pin ? 25 : 0));
+    const ciBadge = r => r.ci === "passing" ? '<span class="ok">● CI passing</span>' : r.ci === "failing" ? '<span class="bad">● CI failing</span>' : '<span class="mut">○ No CI</span>';
+    function toast(m) { const t = $("#toast"); t.textContent = m; t.classList.add("show"); clearTimeout(toast.t); toast.t = setTimeout(() => t.classList.remove("show"), 2200) }
+    const find = n => data.find(r => r.key === n);
+
+    /* ============ COMPONENTS (button inside button inside card) ============ */
+    function card(r, i) {
+      const href = "#/p/" + encodeURIComponent(r.key);
+      return `<article class="card" style="animation-delay:${Math.min(i, 8) * 50}ms">
+  <a class="shot" href="${href}" aria-label="Open details of ${esc(r.name)}"><img src="${shot(r)}" alt="Screenshot of ${esc(r.name)}" loading="lazy" onerror="this.onerror=null;this.src='${shot({ name: r.name })}'"></a>
+  <div class="cb"><h3><a href="${href}">${esc(r.name)}</a></h3><p>${esc(r.desc)}</p>
+   <div><span class="tag">${esc(r.lang)}</span>${r.topics.slice(0, 3).map(t => `<span class="tag">#${esc(t)}</span>`).join("")}</div>
+   <div class="row2"><a class="b pri" data-act="repo" href="${esc(r.url)}" target="_blank" rel="noopener">Repo ↗</a>${r.live ? `<a class="b live" data-act="live" href="${esc(r.live)}" target="_blank" rel="noopener">Live ↗</a>` : ""}</div></div></article>`
+    }
+    const kpis = () => {
+      const ci = data.filter(r => r.ci !== "none"), p = ci.filter(r => r.ci === "passing").length;
+      return `<div class="kpis">${[[data.length, "Repositories"], [data.filter(r => r.live).length, "Deployed live"], (ci.length ? Math.round(p / ci.length * 100) : 0) + "%|CI pass rate", [data.reduce((a, r) => a + r.commits, 0), "Total commits"]].map(k => { k = typeof k === "string" ? k.split("|") : k; return `<div class="kpi"><b>${k[0]}</b><span>${k[1]}</span></div>` }).join("")}</div>`
+    };
+
+    /* ============ VIEWS (SPA routes) ============ */
+    const matches = r => {
+      const q = $("#q").value.trim().toLowerCase(); if (!q) return true;
+      if (q === "live") return !!r.live; if (q === "failing") return r.ci === "failing";
+      return (r.name + r.desc + r.lang + r.topics.join(" ") + r.tricks.join(" ")).toLowerCase().includes(q)
+    };
+    /* ============ PROFILE, STEM, MEDIA, CERTIFICATES (edit these) ============ */
+    const PROFILE = { name: "Rizwan Ali", handle: "KhanRiyazi", role: "Trainer · Web developer · STEM and cybersecurity educator", site: "https://khanriyazi.in", ghUser: "KhanRiyazi" };
+    /* ===== EDIT HERE: screenshot, live link, description per repository =====
+       The key must match the repository name exactly. Everything is optional. */
+    const OVERRIDES = {
+      "your-repo-name": { shot: "assets/screenshots/your-repo-name.png", live: "https://khanriyazi.in/your-app/", desc: "One line about this project." },
+      "another-repo": { shot: "assets/screenshots/another-repo.png", live: "https://example.com" }
+    };
+    const SOCIAL = [["LinkedIn", "in", "https://www.linkedin.com/in/rizwan-ali-389660156/"], ["GitHub", "⌥", "https://github.com/KhanRiyazi"], ["Kaggle", "K", "https://www.kaggle.com/affiliatemath"], ["Canva", "✎", "https://www.canva.com/"], ["X (Twitter)", "𝕏", "https://x.com/RizwanA96852028"], ["Website", "🌐", "https://khanriyazi.in"]];
+    const STEM = [{ t: "Web foundations", d: "HTML, CSS, Bootstrap and vanilla JavaScript, from zero to a deployed project.", p: 90 }, { t: "Math and data (Kaggle)", d: "Notebooks that turn mathematics and data into charts students can read.", p: 70 }, { t: "Apps Script automation", d: "Google Sheets as a database and a JSON API for web pages.", p: 75 }, { t: "CI/CD with GitHub Actions", d: "Every push is built and deployed automatically; KPIs track the results.", p: 65 }, { t: "Cybersecurity basics", d: "Safe, legal labs: web security, Linux and network fundamentals.", p: 60 }];
+    const MEDIA = [{ t: "Classroom workshop", c: "assets/media/workshop.jpg" }, { t: "Live coding session", c: "assets/media/live-coding.jpg" }, { t: "STEM training day", c: "assets/media/stem-day.jpg" }, { t: "Student project demo", c: "assets/media/demo.jpg" }, { t: "Hackathon team", c: "assets/media/hackathon.jpg" }, { t: "Award or event", c: "assets/media/event.jpg" }];
+    const CERTS = [{ t: "Cybersecurity Fundamentals", org: "Add issuer", date: "2025-06-01", id: "ADD-ID-1", img: "assets/certificates/cert-1.jpg", verify: "" }, { t: "Web Development", org: "Add issuer", date: "2024-03-15", id: "ADD-ID-2", img: "assets/certificates/cert-2.jpg", verify: "" }, { t: "Data Analysis with Python", org: "Add issuer", date: "2024-11-20", id: "ADD-ID-3", img: "assets/certificates/cert-3.jpg", verify: "" }, { t: "Google Workspace and Apps Script", org: "Add issuer", date: "2023-09-05", id: "ADD-ID-4", img: "assets/certificates/cert-4.jpg", verify: "" }];
+    const tile = (m, i, kind) => {
+      const img = m.img || m.c; const ph = shot({ name: m.t + kind });
+      return `<article class="card" style="animation-delay:${i * 50}ms"><div class="shot"><img src="${img}" alt="${esc(m.t)}" loading="lazy" onerror="this.onerror=null;this.src='${ph}'"><div class="acts"><button class="b pri" data-act="zoom" data-src="${img}" data-ph="${ph}">⤢ Zoom</button>${m.verify ? `<a class="b live" data-act="repo" href="${esc(m.verify)}" target="_blank" rel="noopener">✓ Verify</a>` : ""}${m.id ? `<button class="b" data-act="copy" data-v="${esc(m.id)}">⧉ ID</button>` : ""}</div></div><div class="cb"><h3>${esc(m.t)}</h3><p>${esc(m.org || "")}${m.date ? " · " + fmt(m.date) : ""}</p></div></article>`
+    };
+    const profile = () => `<div class="prof"><div class="av">R</div><div style="flex:1;min-width:220px"><h1 style="margin:0">${PROFILE.name}</h1><p class="sub" style="margin:2px 0 10px">${PROFILE.role}</p><div class="chips">${SOCIAL.map(x => `<a class="chip" href="${x[2]}" target="_blank" rel="noopener">${x[1]} ${x[0]}</a>`).join("")}</div></div><a class="b pri" href="resume/Rizwan-Ali-Resume.pdf" target="_blank" rel="noopener">📄 Download resume</a></div>`;
+    const safe = u => /^https?:\/\//i.test(u || "") ? u : "";
+    function fromSheet(j) {
+      RES = { Learning: j.Learning || [], Blogs: j.Blogs || [], Videos: j.Videos || [], Kaggle: j.Kaggle || [] };
+      return (j.Projects || []).map(p => ({ id: p.id, name: p.display_name || p.name, repoName: p.name, cat: p.category || "Project", desc: p.description || "", created: p.created || "2024-01-01", updated: p.updated || p.created || "2024-01-01", lang: p.language || "Other", stars: +p.stars || 0, commits: +p.commits || 0, ci: p.ci_status || "none", live: safe(p.live_url), url: safe(p.repo_url) || "#", shot: safe(p.screenshot_url), topics: String(p.tags || "").split(",").map(x => x.trim()).filter(Boolean), tricks: [p.language || "Code"] }))
+    }
+    const liveOf = x => x.homepage || (x.has_pages ? `https://${PROFILE.ghUser.toLowerCase()}.github.io/${x.name}/` : "");
+
+    /* ============ v2 DATA: edit links and text here ============ */
+    const SOURCES = [
+      { n: "GitHub", i: "⌥", u: "https://github.com/KhanRiyazi", how: "Live now. Repos load from the Sheet or the public GitHub API." },
+      { n: "YouTube · @ThisOne-007", i: "▶", u: "https://www.youtube.com/@ThisOne-007", how: "Add a YOUTUBE_API_KEY in Colab, or export with Google Takeout. Rows go in the Videos tab." },
+      { n: "Blogger", i: "✍", u: "https://www.blogger.com/blog/posts/3329850273058131444", how: "Colab reads the public blog feed. Rows go in the Blogs tab." },
+      { n: "Google Keep", i: "🗒", u: "https://keep.google.com/", how: "Keep has no public API for personal accounts. Export with Google Takeout, upload the JSON to Drive, analyse in Colab." },
+      { n: "Google Drive", i: "📁", u: "https://drive.google.com/drive/u/0/home", how: "Colab lists files with the Drive API: counts by type, age, owner and folder." }
+    ];
+    const PATH = [
+      { s: "1 · Notice a real problem", g: "Start from a problem students see in Lucknow: water, waste, attendance, safety, farming, health.", d: "Ask each class for 3 problems. Save them in the Student Innovation Tracker.", l: [["Design Thinking (IDEO)", "https://designthinking.ideo.com/"], ["PBLWorks: what is PBL", "https://www.pblworks.org/what-is-pbl"], ["TED Talks", "https://www.ted.com/talks"]] },
+      { s: "2 · PBL project in class", g: "Turn one problem into a 2 to 4 week project with a driving question, a team, and a public demo.", d: "Run the session, log attendance and photos, and update the Robotics Lab record.", l: [["PBLWorks project design", "https://www.pblworks.org/"], ["Scratch", "https://scratch.mit.edu/"], ["Khan Academy", "https://www.khanacademy.org/"], ["Atal Innovation Mission", "https://aim.gov.in/"]] },
+      { s: "3 · Prototype: the dream project", g: "Pick the best idea and build a working version: sensor, app, or website. Small, ugly, working.", d: "Guide the team to push code to GitHub with a README and a live page.", l: [["Kaggle Learn", "https://www.kaggle.com/learn"], ["GitHub Pages docs", "https://docs.github.com/pages"], ["Hugging Face learn", "https://huggingface.co/learn"]] },
+      { s: "4 · Test with real users", g: "Show it to 5 people who have the problem. Write down what confuses them. Fix one thing a week.", d: "Collect feedback in a Google Form. Add the results to the Sheet.", l: [["The Lean Startup", "https://theleanstartup.com/"], ["Paul Graham essays", "https://paulgraham.com/articles.html"]] },
+      { s: "5 · Brand and share", g: "Name it, give it a logo, a landing page and a 60 second video. Publish on blog and YouTube.", d: "Post the story on Blogger and the channel. Add the links to the Learn tab.", l: [["Canva", "https://www.canva.com/"], ["Google for Startups", "https://startup.google.com/"], ["Startup School (YC)", "https://www.startupschool.org/"]] },
+      { s: "6 · Become an entrepreneur", g: "Register, find the first paying user, and keep the numbers. Revenue is the final test.", d: "Point students to national schemes and competitions. Keep your own freelance work growing too.", l: [["Startup India", "https://www.startupindia.gov.in/"], ["Udyam registration (MSME)", "https://udyamregistration.gov.in/"], ["Atal Tinkering Labs", "https://aim.gov.in/atl.php"], ["SWAYAM courses", "https://swayam.gov.in/"]] }
+    ];
+    const MENTOR = {
+      internet: { t: "Internet AI", intro: "Chat assistants and search tools. Fast for ideas, drafts and explanations. They can be wrong, so you check.", steps: ["Write the goal, the audience (class number) and the format you want.", "Ask for sources, then open and read them yourself.", "Never paste student names, phone numbers or marks into any AI tool."], prompt: "Act as a STEM mentor for Class 8 students in Lucknow. Topic: [topic]. Give a 40 minute session plan with one hands-on activity using cheap materials, 3 quiz questions with answers, and 2 trusted sources I can open to verify.", links: [["Claude", "https://claude.ai/"], ["Google Gemini", "https://gemini.google.com/"], ["Elements of AI (free)", "https://www.elementsofai.com/"], ["DeepLearning.AI", "https://www.deeplearning.ai/"]] },
+      agentic: { t: "Agentic AI", intro: "An agent plans, uses tools and takes several steps toward a goal. You set the goal and the limits, then review the result.", steps: ["Give one clear goal, the tools it may use, and a stop rule.", "Read-only first. Let it read the Sheet before you let it write.", "Review every action it took. You stay responsible for the outcome."], prompt: "You are an agent helping a STEM trainer. Goal: read my Student Innovation Tracker sheet, list projects with no update in 14 days, and draft a short follow-up message per team. Tools: Sheet read only. Do not send anything. Show your plan first, then the drafts.", links: [["Hugging Face Agents course", "https://huggingface.co/learn/agents-course"], ["Claude docs", "https://docs.claude.com/"], ["Google Apps Script", "https://developers.google.com/apps-script"]] },
+      duty: ["Prepare today’s session plan", "Take attendance", "Log robotics lab use and safety check", "Photograph student work", "Update one project in the Innovation Tracker", "Write a 3 line reflection"]
+    };
+
+    const LEARN = [
+      { t: "Stage 0 · Spreadsheets with your own data", w: "Weeks 1–2", steps: [
+        { d: "Put one month of your own expenses or class attendance in a Google Sheet. Remove duplicates, fix dates, trim spaces.", l: [["Google Sheets help", "https://support.google.com/docs/"], ["Google Data Analytics Certificate", "https://www.coursera.org/professional-certificates/google-data-analytics"]] },
+        { d: "Build one pivot table and three charts. Write one sentence under each chart: what do you learn?", l: [["Looker Studio", "https://lookerstudio.google.com/"]] }] },
+      { t: "Stage 1 · Python basics", w: "Weeks 3–4", steps: [
+        { d: "Finish the Kaggle Python lessons. Type every example, do not copy.", l: [["Kaggle: Python", "https://www.kaggle.com/learn/python"], ["Python tutorial", "https://docs.python.org/3/tutorial/"]] },
+        { d: "Write a script that reads a CSV and prints totals per category. Push it to a GitHub repo named python-practice.", l: [["freeCodeCamp", "https://www.freecodecamp.org/learn/"]] }] },
+      { t: "Stage 2 · pandas and data cleaning", w: "Weeks 5–6", steps: [
+        { d: "Load a CSV, filter rows, and use groupby on your own data.", l: [["Kaggle: Pandas", "https://www.kaggle.com/learn/pandas"], ["pandas tutorials", "https://pandas.pydata.org/docs/getting_started/intro_tutorials/"]] },
+        { d: "Clean one messy dataset: missing values, wrong types, duplicates. Save the notebook on GitHub.", l: [["Kaggle: Data Cleaning", "https://www.kaggle.com/learn/data-cleaning"], ["Kaggle datasets", "https://www.kaggle.com/datasets"]] }] },
+      { t: "Stage 3 · SQL", w: "Weeks 7–8", steps: [
+        { d: "Do SQLBolt lessons 1 to 12. Write each query yourself first.", l: [["SQLBolt", "https://sqlbolt.com/"], ["Kaggle: Intro to SQL", "https://www.kaggle.com/learn/intro-to-sql"]] },
+        { d: "Answer 10 business questions on a sample database: top 5, totals per month, joins across two tables.", l: [["Mode SQL tutorial", "https://mode.com/sql-tutorial"], ["LeetCode database problems", "https://leetcode.com/problemset/database/"]] }] },
+      { t: "Stage 4 · Statistics you will really use", w: "Weeks 9–10", steps: [
+        { d: "Learn mean, median, standard deviation, correlation. Compute each on your own data in Python.", l: [["Khan Academy: Statistics", "https://www.khanacademy.org/math/statistics-probability"]] },
+        { d: "Explain in your own words why correlation is not causation, with one example from school data.", l: [["Kaggle: Intro to Machine Learning", "https://www.kaggle.com/learn/intro-to-machine-learning"]] }] },
+      { t: "Stage 5 · Visualization and a dashboard", w: "Weeks 11–12", steps: [
+        { d: "Make 5 charts in a notebook. Each chart needs a title that states the finding.", l: [["Kaggle: Data Visualization", "https://www.kaggle.com/learn/data-visualization"], ["Matplotlib tutorials", "https://matplotlib.org/stable/tutorials/"]] },
+        { d: "Build one Looker Studio dashboard from your Google Sheet and share the link.", l: [["Looker Studio", "https://lookerstudio.google.com/"]] }] },
+      { t: "Stage 6 · Capstone project and portfolio", w: "Weeks 13–16", steps: [
+        { d: "Pick an Indian public dataset (education, health, farming). Write one question, then answer it with SQL, pandas and charts.", l: [["Open Government Data India", "https://data.gov.in/"], ["Kaggle datasets", "https://www.kaggle.com/datasets"]] },
+        { d: "Publish: README with findings, a GitHub Pages page, one blog post, one 2 minute video.", l: [["GitHub Pages docs", "https://docs.github.com/pages"]] }] },
+      { t: "Stage 7 · Get hired", w: "Week 17 onward", steps: [
+        { d: "Enter the Titanic starter competition on Kaggle. Submit once, then improve once.", l: [["Kaggle competitions", "https://www.kaggle.com/competitions"]] },
+        { d: "Apply to 5 junior data analyst roles every week. Put your best project link at the top of your resume.", l: [["LinkedIn Jobs", "https://www.linkedin.com/jobs/"], ["Naukri", "https://www.naukri.com/"]] }] }
+    ];
+    const LOOP = [["Ask", "Write one small question. Not “learn Python” but “how do I count rows per category?”"], ["Docs first", "Search the official docs or Kaggle Learn before videos or blogs."], ["Try in 15 minutes", "Run the smallest example on your own data."], ["Break and fix", "Read the error message. Search it in quotes with the tool name."], ["Explain and publish", "Write 3 lines in your blog or GitHub README. If you can teach it, you own it."]];
+    const SEARCH = [["Official docs", q => `https://www.google.com/search?q=${encodeURIComponent(q + " documentation")}`], ["Kaggle", q => `https://www.kaggle.com/search?q=${encodeURIComponent(q)}`], ["YouTube", q => `https://www.youtube.com/results?search_query=${encodeURIComponent(q + " tutorial")}`], ["GitHub examples", q => `https://github.com/search?q=${encodeURIComponent(q)}&type=repositories`], ["Stack Overflow", q => `https://stackoverflow.com/search?q=${encodeURIComponent(q)}`]];
+    const LADDER = [
+      { lv: "School and district", d: "Where every student starts. Exhibitions, labs and the first selection round.", l: [["INSPIRE Awards MANAK (district to national)", "https://www.inspireawards-dst.gov.in/"], ["Atal Tinkering Labs", "https://aim.gov.in/atl.php"], ["Ministry of Education", "https://www.education.gov.in/"]] },
+      { lv: "State · Uttar Pradesh", d: "State boards and councils that run exhibitions and science programmes. Check each site for this year’s dates.", l: [["UP Board (UPMSP)", "https://upmsp.edu.in/"], ["UP Council of Science and Technology", "https://upcst.up.gov.in/"], ["NCERT", "https://ncert.nic.in/"]] },
+      { lv: "National", d: "Competitions, hackathons and missions open to every Indian school.", l: [["Atal Innovation Mission", "https://aim.gov.in/"], ["Smart India Hackathon", "https://www.sih.gov.in/"], ["Vigyan Prasar", "https://www.vigyanprasar.gov.in/"], ["HBCSE Olympiads", "https://olympiads.hbcse.tifr.res.in/"], ["ISRO", "https://www.isro.gov.in/"]] },
+      { lv: "International", d: "Global fairs, robotics leagues and science programmes. Start by watching what winners built.", l: [["Regeneron ISEF", "https://www.societyforscience.org/isef/"], ["FIRST Robotics", "https://www.firstinspires.org/"], ["World Robot Olympiad", "https://wro-association.org/"], ["NASA STEM", "https://www.nasa.gov/stem/"], ["CERN Beamline for Schools", "https://beamlineforschools.cern/"], ["UN Sustainable Development Goals", "https://sdgs.un.org/goals"]] }
+    ];
+    const NEP = ["Experiential and project-based learning, not rote memory", "Computational thinking and coding as a skill for every student", "Hands-on exposure to local skills and vocational work", "Competency and real-world problem solving over marks alone"];
+    const MISSIONS = ["Ask your class one problem from their street. Write the best 3.", "Push one small commit to a student project.", "Record a 60 second demo on your phone.", "Publish one blog post about this week’s session.", "Test one project with 3 people outside the class.", "Review the Sheet: which project has gone quiet?", "Teach students one prompt rule: ask, check, then trust."];
+    const today = () => new Date().toISOString().slice(0, 10);
+    const dayNo = () => Math.floor(Date.now() / 864e5);
+    const store = { get: k => { try { return localStorage.getItem(k) } catch (e) { return null } }, set: (k, v) => { try { localStorage.setItem(k, v) } catch (e) { } } };
+    const links = a => a.map(x => `<a class="chip" href="${esc(x[1])}" target="_blank" rel="noopener">${esc(x[0])}</a>`).join("");
+
+    const LIBN = () => (typeof LIB !== "undefined" ? LIB.length : 0);
+    const hello = () => { const hr = new Date().getHours(); return hr < 12 ? "Good morning" : hr < 17 ? "Good afternoon" : "Good evening" };
+    const hero = () => { const dn = dayStore.done().size; return `<section class="jv"><div class="jt"><p class="st" id="hud">MENTOR CORE ONLINE</p><h1>${hello()}, ${PROFILE.name.split(" ")[0]}.</h1><p>Build like Stark: learn, build, ship, own. Data analyst in 90 days, STEM trainer in Lucknow, founder of tomorrow.</p><div class="hs"><div><b>${dayNum()}</b><span>DAY OF 90</span></div><div><b>${dn}</b><span>DAYS DONE</span></div><div><b>🔥 ${streak()}</b><span>STREAK</span></div><div><b>${LIBN()}</b><span>RESOURCES</span></div></div><div class="cta"><a class="b pri" href="#/plan">📅 Today’s mission</a><a class="b" href="#/library">📚 Library</a></div></div><div class="reactor" aria-hidden="true"><i></i><i></i><b></b></div></section>` };
+    function hud() { const L = ["MENTOR CORE ONLINE", "DATA SYSTEMS SYNCED", "MARKETS LAB READY", `DAY ${dayNum()} MISSION LOADED`, "BUILD. SHIP. OWN."]; let i = 0; const el = $("#hud"); if (!el) return; window.__hud = setInterval(() => { i = (i + 1) % L.length; el.textContent = L[i] }, 2200) }
+
+    const stepIds = LEARN.flatMap((s, i) => s.steps.map((_, j) => i + "-" + j));
+    const doneSteps = () => new Set(JSON.parse(store.get("da-steps") || "[]"));
+    const nextStep = () => { const d = doneSteps(), id = stepIds.find(x => !d.has(x)); return id ? { id, s: LEARN[+id.split("-")[0]], st: LEARN[+id.split("-")[0]].steps[+id.split("-")[1]] } : null };
+    function mentorHTML(tab) {
+      const tabs = [["now", "Next step"], ["road", "Roadmap"], ["search", "Search"], ["ai", "AI"], ["duty", "Duty"]].map(t => `<button class="chip ${tab === t[0] ? "on" : ""}" data-m="tab" data-v="${t[0]}">${t[1]}</button>`).join("");
+      const d = doneSteps(), pct = Math.round(d.size / stepIds.length * 100);
+      let body;
+      if (tab === "now") {
+        const n = nextStep();
+        body = `<p>You are starting from zero, and that is fine. Every analyst began here. Rule: <b>learn by doing, one small step at a time.</b></p><div class="pbar"><i style="width:${pct}%"></i></div><p class="mut">${d.size} of ${stepIds.length} steps done (${pct}%)</p>` +
+          (n ? `<div class="nx"><b>${esc(n.s.t)}</b> <span class="mut">${n.s.w}</span><p>${esc(n.st.d)}</p><div class="chips">${links(n.st.l)}</div><div class="chips" style="margin-top:8px"><button class="b pri" data-m="done" data-v="${n.id}">✓ I did it</button><button class="b" data-m="copy" data-v="${esc("I am a beginner learning data analysis. Explain this step in simple English with one example I can try today: " + n.st.d)}">⧉ Copy help prompt</button></div></div>` : '<div class="nx"><b>All steps done.</b> Publish your capstone and start applying.</div>') +
+          `<h3>Mission of the day</h3><p>${esc(MISSIONS[dayNo() % MISSIONS.length])}</p>`;
+      } else if (tab === "road") {
+        body = LEARN.map((s, i) => `<div class="st"><b>${esc(s.t)}</b> <span class="mut">${s.w}</span>` + s.steps.map((x, j) => `<label><input type="checkbox" data-m="step" data-v="${i}-${j}" ${d.has(i + "-" + j) ? "checked" : ""}> <span>${esc(x.d)}<br>${links(x.l)}</span></label>`).join("") + `</div>`).join("");
+      } else if (tab === "search") {
+        body = `<h3>The LEARN loop: how to use the internet well</h3>` + LOOP.map((x, i) => `<div class="st"><b>${i + 1}. ${x[0]}.</b> ${esc(x[1])}</div>`).join("") +
+          `<h3>Search recipes</h3><ul><li>Tool + task: <i>pandas count rows per category</i></li><li>Error: <i>"KeyError" pandas groupby</i></li><li>Trust order: official docs, Kaggle Learn, GitHub examples, then videos.</li></ul><h3>Ask the internet</h3><input type="text" id="sq" placeholder="e.g. pandas groupby" aria-label="Search question"><div class="chips" style="margin-top:8px">${SEARCH.map((x, i) => `<button class="b" data-m="srch" data-v="${i}">${x[0]}</button>`).join("")}</div>`;
+      } else if (tab === "duty") {
+        const key = "duty-" + today(), done = JSON.parse(store.get(key) || "[]");
+        body = `<h3>Today’s STEM trainer duty</h3>` + MENTOR.duty.map((x, i) => `<label><input type="checkbox" data-m="chk" data-v="${i}" ${done.includes(i) ? "checked" : ""}> ${esc(x)}</label>`).join("") + `<p class="mut">${done.length} of ${MENTOR.duty.length} done</p>`;
+      } else {
+        body = ["internet", "agentic"].map(k => { const m = MENTOR[k]; return `<h3>${m.t}</h3><p>${m.intro}</p><ul>${m.steps.map(s => `<li>${esc(s)}</li>`).join("")}</ul><pre>${esc(m.prompt)}</pre><div class="chips"><button class="b pri" data-m="copy" data-v="${esc(m.prompt)}">⧉ Copy prompt</button>${links(m.links)}</div>` }).join("");
+      }
+      return `<div style="display:flex;justify-content:space-between;align-items:center"><b>🧭 Your data analyst mentor</b><button class="ib" data-m="close" aria-label="Close mentor">✕</button></div><div class="chips" style="margin-top:6px">${tabs}</div>${body}`;
+    }
+    let mTab = "now";
+    function mentor(open) {
+      const p = $("#mp"); if (open !== undefined) p.classList.toggle("show", open); else p.classList.toggle("show");
+      $("#fab").setAttribute("aria-expanded", p.classList.contains("show"));
+      if (p.classList.contains("show")) p.innerHTML = mentorHTML(mTab);
+    }
+    document.addEventListener("click", e => {
+      const b = e.target.closest("[data-m]"); if (!b) return; const a = b.dataset.m;
+      if (a === "toggle") mentor(); else if (a === "open") mentor(true); else if (a === "close") mentor(false);
+      else if (a === "tab") { mTab = b.dataset.v; mentor(true) }
+      else if (a === "done") { const s = doneSteps(); s.add(b.dataset.v); store.set("da-steps", JSON.stringify([...s])); toast("Step done. Keep going."); mentor(true) }
+      else if (a === "srch") { const q = ($("#sq")?.value || "").trim(); if (!q) { toast("Type your question first"); return } window.open(SEARCH[+b.dataset.v][1](q), "_blank", "noopener") }
+      else if (a === "copy") navigator.clipboard?.writeText(b.dataset.v).then(() => toast("Prompt copied"), () => toast("Copy blocked here")).catch(() => { });
+    });
+    document.addEventListener("change", e => {
+      const st = e.target.closest("[data-m=step]"); if (st) { const s = doneSteps(); st.checked ? s.add(st.dataset.v) : s.delete(st.dataset.v); store.set("da-steps", JSON.stringify([...s])); const y = $("#mp").scrollTop; mentor(true); $("#mp").scrollTop = y; return }
+      const b = e.target.closest("[data-m=chk]"); if (!b) return; const key = "duty-" + today(), s = new Set(JSON.parse(store.get(key) || "[]"));
+      b.checked ? s.add(+b.dataset.v) : s.delete(+b.dataset.v); store.set(key, JSON.stringify([...s])); mentor(true);
+    });
+    document.addEventListener("keydown", e => { if (e.key === "Escape") mentor(false) });
+
+    /* ============ v3: 90 day plan, mind map, library ============ */
+    const STAGE_DAYS = [10, 14, 14, 14, 10, 10, 12, 6];
+    const dayStore = { start: () => store.get("da-start") || today(), done: () => new Set(JSON.parse(store.get("da-days") || "[]")) };
+    const dayNum = () => Math.min(90, Math.max(1, Math.floor((new Date(today()) - new Date(dayStore.start())) / 864e5) + 1));
+    function planDay(d) {
+      let s = 0, k = d - 1; while (k >= STAGE_DAYS[s]) { k -= STAGE_DAYS[s]; s++ }
+      const items = LIB.filter(x => x.b === s), it = items[k % items.length], prac = LIB.filter(x => x.b === s && (x.k === "practice" || x.k === "course" || x.k === "tool")), pr = prac[k % Math.max(1, prac.length)] || it;
+      const name = LEARN[s].t.replace(/^Stage \d · /, ""), weekly = d % 7 === 0;
+      const tasks = weekly ? [["Weekly review (30 min)", "Count the days you finished. Update your Google Sheet. Post 3 lines on your blog: learned, stuck, next week.", null], ["Redo your hardest task from this week", "Do it again from a blank file, without looking.", null]]
+        : [["Learn (30 min)", "Study: " + it.t + " (" + it.by + ")", it], ["Do (45 min)", LEARN[s].steps[k % 2].d, pr !== it ? pr : null], ["Reflect (5 min)", "Write 3 lines: what I learned, what confused me, what I try tomorrow. Save in Google Keep or your blog.", null]];
+      return { d, s, name, week: Math.ceil(d / 7), weekly, tasks };
+    }
+    const streak = () => { const dn = dayStore.done(), t = dayNum(); let n = 0, i = dn.has(t) ? t : t - 1; while (i >= 1 && dn.has(i)) { n++; i-- } return n };
+    const lk = it => it ? `<a class="chip" href="${esc(it.u)}" target="_blank" rel="noopener">${esc(it.t)} ↗</a>` : "";
+    let libK = "all";
+    const KINDS = ["all", "video", "blog", "course", "practice", "data", "book", "tool"];
+    const rcard = x => `<div class="rc" data-k="${x.k}" data-s="${esc((x.t + " " + x.by + " " + x.k + " " + BRANCHES[x.b]).toLowerCase())}"><span class="kd">${x.k} · ${esc(BRANCHES[x.b])}</span><b>${esc(x.t)}</b><span class="mut">${esc(x.by)}</span><div class="chips"><a class="b pri" href="${esc(x.u)}" target="_blank" rel="noopener">Open ↗</a></div></div>`;
+    let mmSel = 0;
+    const mmPanel = () => `<h2>${esc(BRANCHES[mmSel])}</h2><p class="sub">${LIB.filter(x => x.b === mmSel).length} resources. Start at the top.</p><div class="grid">${LIB.filter(x => x.b === mmSel).map(rcard).join("")}</div>`;
+    function mindmap() {
+      const cx = 400, cy = 330, out = [];
+      BRANCHES.forEach((n, i) => {
+        const a = i * Math.PI / 4 - Math.PI / 2, bx = cx + Math.cos(a) * 160, by = cy + Math.sin(a) * 160, col = `hsl(${i * 45},60%,42%)`;
+        out.push(`<line x1="${cx}" y1="${cy}" x2="${bx}" y2="${by}" stroke="${col}" stroke-width="3"/>`);
+        LEAVES[i].forEach((l, j) => {
+          const la = a + (j - 1.5) * 0.2, lx = cx + Math.cos(la) * 275, ly = cy + Math.sin(la) * 255, an = Math.cos(la) > 0.2 ? "start" : Math.cos(la) < -0.2 ? "end" : "middle";
+          out.push(`<line x1="${bx}" y1="${by}" x2="${lx}" y2="${ly}" stroke="${col}" stroke-width="1.5" opacity=".6"/><circle cx="${lx}" cy="${ly}" r="4" fill="${col}"/><text x="${lx + (an === "start" ? 8 : an === "end" ? -8 : 0)}" y="${ly + (an === "middle" ? (Math.sin(la) > 0 ? 17 : -9) : 4)}" text-anchor="${an}">${esc(l)}</text>`);
+        });
+        out.push(`<g class="bn ${i === mmSel ? "sel" : ""}" data-mm="${i}" tabindex="0" role="button" aria-label="${esc(n)}"><rect x="${bx - 52}" y="${by - 17}" width="104" height="34" rx="17" fill="${col}"/><text x="${bx}" y="${by + 5}" text-anchor="middle">${esc(n.length > 14 ? n.split(" ")[0] : n)}</text></g>`);
+      });
+      return `<svg class="mm" viewBox="0 0 800 660" role="img" aria-label="Data analyst mind map">${out.join("")}<circle cx="${cx}" cy="${cy}" r="56" fill="var(--blue)"/><text x="${cx}" y="${cy - 3}" text-anchor="middle" style="fill:var(--bg);font-weight:700;font-size:14px">Data</text><text x="${cx}" y="${cy + 14}" text-anchor="middle" style="fill:var(--bg);font-weight:700;font-size:14px">Analyst</text></svg>`;
+    }
+    document.addEventListener("click", e => {
+      const n = e.target.closest("[data-mm]"); if (n) { mmSel = +n.dataset.mm; $("#view").innerHTML = views.map(); return }
+      const f = e.target.closest("[data-lk]"); if (f) { libK = f.dataset.lk; document.querySelectorAll("[data-lk]").forEach(c => c.classList.toggle("on", c === f)); libFilter(); return }
+      const d = e.target.closest("[data-pd]"); if (d) { const s = dayStore.done(), n2 = +d.dataset.pd; s.has(n2) ? s.delete(n2) : s.add(n2); store.set("da-days", JSON.stringify([...s])); const y = scrollY; route(); scrollTo(0, y) }
+    });
+    document.addEventListener("keydown", e => { if (e.key === "Enter" && e.target.matches?.("[data-mm]")) e.target.dispatchEvent(new MouseEvent("click", { bubbles: true })) });
+    function libFilter() { const q = ($("#lq")?.value || "").toLowerCase().trim(); let c = 0; document.querySelectorAll(".rc").forEach(x => { const ok = (libK === "all" || x.dataset.k === libK) && (!q || x.dataset.s.includes(q)); x.classList.toggle("hid", !ok); if (ok) c++ }); const el = $("#lc"); if (el) el.textContent = c + " resources" }
+    document.addEventListener("input", e => { if (e.target.id === "lq") libFilter(); if (e.target.id === "ds") { store.set("da-start", e.target.value || today()); route() } });
+
+    /* ============ Markets lab (education, not advice) ============ */
+    const FOUNDER = [["Skills", "Finish the 90 day plan. Ship 3 public projects."], ["Income", "Freelance data and Python work. Track every rupee in a Sheet."], ["Product", "Turn your best project into a tool people pay for."], ["Company", "Register a Udyam, then a private limited company when you have steady revenue."], ["Capital", "Invest only spare money you can leave for years. Learn first, use an index fund or a broker you trust."], ["Listing", "A public listing is a long road. Study how small companies list on SME platforms."]];
+    const MKLINKS = [["NSE India: market data", "https://www.nseindia.com/market-data"], ["BSE India", "https://www.bseindia.com/"], ["NSE Emerge (SME listing)", "https://www.nseindia.com/emerge"], ["SEBI Investor website", "https://investor.sebi.gov.in/"], ["SEBI", "https://www.sebi.gov.in/"], ["RBI data (DBIE)", "https://dbie.rbi.org.in/"], ["Zerodha Varsity (free lessons)", "https://zerodha.com/varsity/"], ["Screener", "https://www.screener.in/"], ["Ministry of Corporate Affairs", "https://www.mca.gov.in/"], ["Udyam registration", "https://udyamregistration.gov.in/"]];
+    function sampleCSV() { let s = 7, p = 100; const r = () => (s = (s * 1664525 + 1013904223) % 4294967296) / 4294967296, o = ["Date,Close"], d = new Date("2025-12-01"); for (let i = 0; i < 300; i++) { while ([0, 6].includes(d.getDay())) d.setDate(d.getDate() + 1); p *= 1 + 0.0004 + (r() - 0.5) * 0.03; o.push(d.toISOString().slice(0, 10) + "," + p.toFixed(2)); d.setDate(d.getDate() + 1) } return o.join("\n") }
+    function analyse(txt) {
+      const rows = txt.trim().split(/\r?\n/).map(l => l.split(",").map(x => x.trim())); if (rows.length < 60) return '<p class="bad">Need at least 60 rows of Date,Close.</p>';
+      const hd = rows[0].map(x => x.toLowerCase()), ci = hd.includes("close") ? hd.indexOf("close") : hd.includes("adj close") ? hd.indexOf("adj close") : 1, body = isNaN(parseFloat(rows[0][ci])) ? rows.slice(1) : rows;
+      const px = body.map(r => parseFloat(String(r[ci]).replace(/[₹,"]/g, ""))).filter(x => x > 0), dt = body.map(r => r[0]); if (px.length < 60) return '<p class="bad">Could not read a Close column.</p>';
+      const n = px.length, ret = px.slice(1).map((v, i) => v / px[i] - 1), mean = ret.reduce((a, b) => a + b, 0) / ret.length, sd = Math.sqrt(ret.reduce((a, b) => a + (b - mean) ** 2, 0) / ret.length);
+      const sma = k => px.map((_, i) => i < k - 1 ? null : px.slice(i - k + 1, i + 1).reduce((a, b) => a + b, 0) / k), s20 = sma(20), s50 = sma(50);
+      let pk = px[0], dd = 0; px.forEach(v => { pk = Math.max(pk, v); dd = Math.min(dd, v / pk - 1) });
+      let eq = 1, bh = px[n - 1] / px[0]; for (let i = 51; i < n; i++) { if (s20[i - 1] > s50[i - 1]) eq *= px[i] / px[i - 1] }
+      const bhs = px[n - 1] / px[50], pc = x => (x * 100).toFixed(1) + "%", cagr = Math.pow(px[n - 1] / px[0], 252 / (n - 1)) - 1;
+      const lo = Math.min(...px), hi = Math.max(...px), X = i => 40 + i / (n - 1) * 640, Y = v => 230 - (v - lo) / (hi - lo || 1) * 200, line = (a, c) => `<polyline fill="none" stroke="${c}" stroke-width="1.8" points="${a.map((v, i) => v == null ? "" : X(i).toFixed(1) + "," + Y(v).toFixed(1)).filter(Boolean).join(" ")}"/>`;
+      const chart = `<svg class="ch" viewBox="0 0 700 260" role="img" aria-label="Price chart with moving averages">${line(px, "var(--blue)")}${line(s20, "var(--green)")}${line(s50, "var(--yellow)")}<text x="40" y="252">${esc(dt[0])}</text><text x="680" y="252" text-anchor="end">${esc(dt[n - 1])}</text><text x="44" y="20">Price (blue) · SMA20 (green) · SMA50 (yellow)</text></svg>`;
+      const trend = s20[n - 1] > s50[n - 1] ? "SMA20 is above SMA50 (short-term trend is up)." : "SMA20 is below SMA50 (short-term trend is down).";
+      return `<div class="kpis"><div class="kpi"><b>${pc(px[n - 1] / px[0] - 1)}</b><span>Total return</span></div><div class="kpi"><b>${pc(cagr)}</b><span>Annualised (CAGR)</span></div><div class="kpi"><b>${pc(sd * Math.sqrt(252))}</b><span>Volatility (yearly)</span></div><div class="kpi"><b>${pc(dd)}</b><span>Max drawdown</span></div></div>${chart}<p>${trend}</p><p><b>Crossover test:</b> holding only while SMA20 is above SMA50 returned <b>${pc(eq - 1)}</b>, while buy and hold over the same days returned <b>${pc(bhs - 1)}</b>.</p><p class="mut">This is a learning exercise on one price history. It ignores taxes, brokerage and slippage, and past results do not predict the future.</p>`;
+    }
+    document.addEventListener("click", e => { const m = e.target.closest("[data-mk]"); if (!m) return; if (m.dataset.mk === "sample") $("#mkin").value = sampleCSV(); $("#mkout").innerHTML = analyse($("#mkin").value) });
+
+    /* ============ MarketMind add-on: SIP, IPO, risk, funds, IT world, journal ============ */
+    const inr = v => "₹" + Math.round(v).toLocaleString("en-IN"), nv = id => parseFloat($("#" + id)?.value), pct1 = x => (x * 100).toFixed(1) + "%";
+    const DQ = ["TCS rose 2% but the Nifty IT index fell 1%. Give 3 possible reasons and the data you would check for each.", "A company profit rose 20% but its share price fell. What could explain it?", "Which is riskier: a stock with 30% yearly volatility or one with a 20% max drawdown? What does each number measure?", "A fund shows 12% CAGR over 5 years but fell last month. Is that a contradiction?", "Why can an IPO with a high grey market premium still list below the issue price?", "The rupee falls 3% against the dollar. Which Indian IT companies might gain and why? What data would prove it?", "Pick an app you use daily. Which listed company earns from it? How would you check its growth from public data?", "Moving averages lag the price. When is that useful and when is it harmful?", "Two funds have equal returns. Name 3 other numbers that decide between them.", "Layoff news appears in the IT sector. Which 3 numbers in quarterly results would confirm or deny a slowdown?", "What is survivorship bias in a list of the best stocks of the last 10 years?", "Write one claim you believe about the market. How would you try to prove it wrong?"];
+    const F = (id, lab, val) => `<label>${lab}<input id="${id}" type="number" step="any" value="${val}"></label>`;
+    const ITCOS = [["TCS", "TCS"], ["Infosys", "INFY"], ["Wipro", "WIPRO"], ["HCLTech", "HCLTECH"], ["Tech Mahindra", "TECHM"], ["LTIMindtree", "LTIM"]];
+    const ITLINKS = [["Nifty Indices (Nifty IT factsheet)", "https://www.niftyindices.com/"], ["NASSCOM", "https://nasscom.in/"], ["Stack Overflow Developer Survey", "https://survey.stackoverflow.co/"], ["TIOBE Index", "https://www.tiobe.com/tiobe-index/"], ["GitHub Octoverse", "https://octoverse.github.com/"], ["Google Trends", "https://trends.google.com/"], ["Hacker News", "https://news.ycombinator.com/"], ["Kaggle datasets", "https://www.kaggle.com/datasets"]];
+    function sipCalc(m, y, ret, step) { const r = Math.pow(1 + ret / 100, 1 / 12) - 1; let v = 0, inv = 0, c = m; const rows = []; for (let i = 1; i <= y * 12; i++) { v = (v + c) * (1 + r); inv += c; if (i % 12 === 0) { rows.push([i / 12, inv, v]); c *= 1 + step / 100 } } return { v, inv, rows } }
+    function sipRun() {
+      const m = nv("sm"), y = nv("sy"), r = nv("sr"), st = nv("ss") || 0, g = nv("sg"); if (!(m > 0 && y > 0 && y <= 40)) return '<p class="bad">Enter a monthly amount and 1 to 40 years.</p>';
+      const o = sipCalc(m, y, r, st); let extra = "";
+      if (g > 0) { let lo = 0, hi = 1e7; for (let i = 0; i < 50; i++) { const mid = (lo + hi) / 2; sipCalc(mid, y, r, st).v >= g ? hi = mid : lo = mid } extra = `<p>To reach <b>${inr(g)}</b> in ${y} years at ${r}% a year, start with about <b>${inr(hi)}</b> a month${st ? " (with your yearly step-up)" : ""}.</p>` }
+      const pick = o.rows.filter((_, i) => i === o.rows.length - 1 || (i + 1) % Math.max(1, Math.ceil(o.rows.length / 8)) === 0);
+      return `<div class="kpis"><div class="kpi"><b>${inr(o.inv)}</b><span>You invest</span></div><div class="kpi"><b>${inr(o.v)}</b><span>Possible value</span></div><div class="kpi"><b>${inr(o.v - o.inv)}</b><span>Gain</span></div><div class="kpi"><b>${inr(o.v / Math.pow(1.06, y))}</b><span>In today’s money (6% inflation)</span></div></div>${extra}<table class="tb"><tr><th>Year</th><th>Invested</th><th>Value</th></tr>${pick.map(x => `<tr><td>${x[0]}</td><td>${inr(x[1])}</td><td>${inr(x[2])}</td></tr>`).join("")}</table><p class="mut">The return you type is an assumption, not a promise. Real fund returns move up and down.</p>`
+    }
+    function ipoRun() {
+      const p = nv("ip"), lot = nv("il"), eps = nv("ie"), pe = nv("ipe"), gmp = nv("ig") || 0, sub = nv("is"); if (!(p > 0 && lot > 0)) return '<p class="bad">Enter at least the price band and lot size.</p>';
+      const out = [`<tr><td>Cost of one lot</td><td>${inr(p * lot)}</td></tr>`]; let v = "No EPS or peer P/E given, so no valuation check.";
+      if (eps > 0) { const ipe = p / eps; out.push(`<tr><td>Implied P/E at upper band</td><td>${ipe.toFixed(1)}</td></tr>`); if (pe > 0) { const fair = eps * pe, d = p / fair - 1; out.push(`<tr><td>Value using peer P/E</td><td>${inr(fair)} per share</td></tr><tr><td>Price vs that value</td><td>${d >= 0 ? "+" : ""}${(d * 100).toFixed(1)}%</td></tr>`); v = d < -0.1 ? "Priced below the peer-based value (cheaper than peers)." : d > 0.1 ? "Priced above the peer-based value (richer than peers). Ask why it deserves a premium." : "Priced close to the peer-based value." } }
+      out.push(`<tr><td>Grey market premium</td><td>${inr(gmp)} (${(gmp / p * 100).toFixed(1)}%)</td></tr>`);
+      const d = sub >= 50 ? "Very strong demand." : sub >= 10 ? "Good demand." : sub >= 3 ? "Moderate demand." : sub > 0 ? "Weak demand." : "No subscription figure given.";
+      return `<table class="tb">${out.join("")}</table><ul><li><b>Valuation:</b> ${v}</li><li><b>Demand:</b> ${d}</li><li><b>Grey market:</b> unofficial and it can change before listing, so treat it as a rumour, not data.</li><li><b>Also read:</b> the company’s red herring prospectus on the SEBI and exchange sites: use of funds, promoter holding, profit history.</li></ul><p class="mut">A discussion aid for learning, not advice to apply.</p>`
+    }
+    function riskRun() {
+      const cap = nv("rc"), rk = nv("rr"), en = nv("re"), sl = nv("rs"); if (!(cap > 0 && rk > 0 && en > 0 && sl > 0) || en === sl) return '<p class="bad">Fill every box. Entry and stop-loss must differ.</p>';
+      const per = Math.abs(en - sl), q = Math.floor(cap * rk / 100 / per), pos = q * en, long = en > sl, t = long ? en + 2 * per : en - 2 * per;
+      return `<div class="kpis"><div class="kpi"><b>${q}</b><span>Shares (${long ? "long" : "short"})</span></div><div class="kpi"><b>${inr(q * per)}</b><span>Max loss if stopped</span></div><div class="kpi"><b>${inr(pos)}</b><span>Position value</span></div><div class="kpi"><b>₹${t.toFixed(2)}</b><span>Target for 2:1 reward</span></div></div>${pos > cap ? '<p class="warn">Position is larger than your capital. That needs margin, which multiplies risk.</p>' : ""}<p class="mut">Rule: decide the loss you accept before you enter. Position size follows from that, not from excitement.</p>`
+    }
+    const jr = () => { try { return JSON.parse(localStorage.getItem("mk-journal") || "[]") } catch (e) { return [] } };
+    const jrHTML = () => jr().map((x, i) => `<div class="task"><small>${esc(x.d)}</small><br><b>${esc(x.q)}</b><br>Evidence: ${esc(x.e)}<br>Lesson: ${esc(x.r)}<div class="chips"><button class="b flat" data-mx="jdel" data-v="${i}">Delete</button></div></div>`).join("") || '<p class="mut">No entries yet. Write your first question above.</p>';
+    let fundData = null;
+    document.addEventListener("click", async e => {
+      const t = e.target.closest("[data-mt]"); if (t) { document.querySelectorAll("[data-mp]").forEach(p => p.hidden = p.dataset.mp !== t.dataset.mt); document.querySelectorAll("[data-mt]").forEach(c => c.classList.toggle("on", c === t)); if (t.dataset.mt === "mm" && !$("#mmf")) $("#mmbox").innerHTML = '<iframe id="mmf" title="MarketMind-AI" src="https://khanriyazi.github.io/MarketMind-AI/" loading="lazy" style="width:100%;height:720px;border:1px solid var(--line);border-radius:12px;background:#fff"></iframe>'; return }
+      const m = e.target.closest("[data-mx]"); if (!m) return; const a = m.dataset.mx;
+      if (a === "sip") $("#sipo").innerHTML = sipRun(); else if (a === "ipo") $("#ipoo").innerHTML = ipoRun(); else if (a === "risk") $("#risko").innerHTML = riskRun();
+      else if (a === "jsave") { const q = $("#jq").value.trim(), ev = $("#je").value.trim(), r = $("#jl").value.trim(); if (!q) { toast("Write your question first"); return } const L = jr(); L.unshift({ d: new Date().toLocaleDateString("en-IN"), q, e: ev || "-", r: r || "-" }); try { localStorage.setItem("mk-journal", JSON.stringify(L)) } catch (x) { } ["jq", "je", "jl"].forEach(i => $("#" + i).value = ""); $("#jlist").innerHTML = jrHTML() }
+      else if (a === "jdel") { const L = jr(); L.splice(+m.dataset.v, 1); try { localStorage.setItem("mk-journal", JSON.stringify(L)) } catch (x) { } $("#jlist").innerHTML = jrHTML() }
+      else if (a === "fsearch") { const q = $("#fq").value.trim(); if (!q) return; $("#fo").innerHTML = "Searching…"; try { const j = await (await fetch("https://api.mfapi.in/mf/search?q=" + encodeURIComponent(q))).json(); $("#fo").innerHTML = j.slice(0, 12).map(x => `<div class="task"><b>${esc(x.schemeName)}</b><div class="chips"><button class="b pri" data-mx="fload" data-v="${esc(x.schemeCode)}">Load NAV history</button></div></div>`).join("") || '<p class="mut">No fund found.</p>' } catch (x) { $("#fo").innerHTML = '<p class="bad">Could not reach the fund data service from this page. Try the full MarketMind-AI tab, or paste NAV history into the Analyse tab.</p>' } }
+      else if (a === "fload") { $("#fo").innerHTML = "Loading…"; try { const j = await (await fetch("https://api.mfapi.in/mf/" + encodeURIComponent(m.dataset.v))).json(), rows = j.data.slice().reverse().map(r => r.date.split("-").reverse().join("-") + "," + r.nav); fundData = "Date,Close\n" + rows.join("\n"); $("#fo").innerHTML = `<p><b>${esc(j.meta?.scheme_name || "Fund")}</b>: ${rows.length} NAV points loaded.</p><div class="chips"><button class="b pri" data-mx="fanalyse">Analyse this fund</button></div>` } catch (x) { $("#fo").innerHTML = '<p class="bad">Could not load that fund.</p>' } }
+      else if (a === "fanalyse" && fundData) { $("#mkin").value = fundData; $("#mkout").innerHTML = analyse(fundData); document.querySelector('[data-mt="an"]').click() }
+    });
+    const views = {
+      markets() {
+        const T = [["an", "Analyse"], ["sip", "SIP planner"], ["ipo", "IPO check"], ["rk", "Intraday risk"], ["fd", "Mutual funds"], ["it", "IT world"], ["jr", "Journal"], ["mm", "MarketMind-AI"]];
+        return `<h1>Markets lab</h1><p class="sub">Train an analytical mind with Indian market and IT-world data. Educational analysis, not investment advice. Markets carry risk of loss. Full app: <a href="https://khanriyazi.github.io/MarketMind-AI/" target="_blank" rel="noopener">MarketMind-AI ↗</a></p>
+  <div class="q"><b>Analyst question of the day</b><br>${esc(DQ[dayNo() % DQ.length])}<br><span class="mut">Spend 10 minutes. Write your answer in the Journal tab.</span></div>
+  <div class="tabs2" role="tablist">${T.map((t, i) => `<button class="chip ${i ? "" : "on"}" data-mt="${t[0]}">${t[1]}</button>`).join("")}</div>
+  <section data-mp="an"><p>Paste daily Date,Close prices of any NSE or BSE share, index or fund (CSV). No data yet? Use the sample (made-up numbers). The Mutual funds tab can send a fund here.</p>
+  <textarea class="mk" id="mkin" aria-label="Paste Date,Close CSV" placeholder="Date,Close&#10;2025-12-01,100.00"></textarea>
+  <div class="chips" style="margin:8px 0"><button class="b pri" data-mk="run">Analyse</button><button class="b" data-mk="sample">Load sample data</button></div><div id="mkout"></div></section>
+  <section data-mp="sip" hidden><h2>SIP planner</h2><div class="fm">${F("sm", "Monthly SIP (₹)", 5000)}${F("sy", "Years", 10)}${F("sr", "Expected return (% a year)", 12)}${F("ss", "Yearly step-up (%)", 10)}${F("sg", "Goal amount (₹, optional)", "")}</div><button class="b pri" data-mx="sip">Plan my SIP</button><div id="sipo"></div></section>
+  <section data-mp="ipo" hidden><h2>IPO check</h2><div class="fm">${F("ip", "Upper price band (₹)", "")}${F("il", "Lot size", "")}${F("ie", "EPS after issue (₹)", "")}${F("ipe", "Peer P/E", "")}${F("ig", "Grey market premium (₹)", "")}${F("is", "Subscription (times)", "")}</div><button class="b pri" data-mx="ipo">Analyse IPO</button><div id="ipoo"></div></section>
+  <section data-mp="rk" hidden><h2>Intraday position size</h2><p>Practice the habit of risking a fixed small part of capital per trade.</p><div class="fm">${F("rc", "Capital (₹)", 100000)}${F("rr", "Risk per trade (%)", 1)}${F("re", "Entry price (₹)", "")}${F("rs", "Stop-loss price (₹)", "")}</div><button class="b pri" data-mx="risk">Calculate</button><div id="risko"></div></section>
+  <section data-mp="fd" hidden><h2>Mutual funds</h2><div class="fm"><label>Fund name<input id="fq" placeholder="e.g. nifty 50 index"></label></div><button class="b pri" data-mx="fsearch">Search funds</button><div id="fo"></div><p class="mut">Uses the free public service mfapi.in. If your browser blocks it, use the MarketMind-AI tab.</p></section>
+  <section data-mp="it" hidden><h2>IT world: companies and data</h2><p>Pick one company a week. Open its numbers and answer the question of the day with real data.</p><table class="tb"><tr><th>Company</th><th>Numbers</th><th>Quote</th></tr>${ITCOS.map(c => `<tr><td>${c[0]}</td><td><a href="https://www.screener.in/company/${c[1]}/" target="_blank" rel="noopener">Screener ↗</a></td><td><a href="https://www.nseindia.com/get-quotes/equity?symbol=${c[1]}" target="_blank" rel="noopener">NSE ↗</a></td></tr>`).join("")}</table><h2>Technology trend data</h2><div class="chips">${links(ITLINKS)}</div><h2>Analyst checklist</h2><ul><li>Revenue growth, profit margin, order book, employee count, attrition.</li><li>Currency effect: much IT revenue is in dollars.</li><li>Compare with the Nifty IT index, not only with yourself.</li><li>Tie one number to one tech trend: AI, cloud, cybersecurity.</li></ul></section>
+  <section data-mp="jr" hidden><h2>Decision journal</h2><p>A journal of questions and lessons. It trains thinking, with no money at risk. Saved in your browser.</p><div class="fm"><label>My question or claim<input id="jq"></label><label>Evidence (numbers, links)<input id="je"></label><label>What I learned<input id="jl"></label></div><button class="b pri" data-mx="jsave">Save entry</button><div id="jlist">${jrHTML()}</div></section>
+  <section data-mp="mm" hidden><h2>MarketMind-AI</h2><div id="mmbox"></div><p class="mut">If the page is empty or says the backend is offline, open it in a new tab: <a href="https://khanriyazi.github.io/MarketMind-AI/" target="_blank" rel="noopener">khanriyazi.github.io/MarketMind-AI ↗</a></p></section>
+  <h2>Founder path: from analyst to company owner</h2>${FOUNDER.map((x, i) => `<div class="stage"><h3>${i + 1} · ${esc(x[0])}</h3><p>${esc(x[1])}</p></div>`).join("")}
+  <h2>Official sources</h2><div class="chips">${links(MKLINKS)}</div>`
+      },
+
+      plan() {
+        const sel = Math.min(90, Math.max(1, +(location.hash.split("/")[2] || dayNum()))), p = planDay(sel), dn = dayStore.done(), t = dayNum();
+        const cells = Array.from({ length: 90 }, (_, i) => i + 1).map(i => `<a href="#/plan/${i}" class="${dn.has(i) ? "d" : ""} ${i === t ? "t" : ""} ${i === sel ? "s" : ""}" title="Day ${i}: ${esc(planDay(i).name)}" aria-label="Day ${i}">${i}</a>`).join("");
+        return `<h1>Day by day</h1><p class="sub">90 days from zero to a portfolio. One small day at a time. Start date: <input type="date" id="ds" value="${dayStore.start()}"></p>
+  <div class="kpis"><div class="kpi"><b>${t}</b><span>Today is day</span></div><div class="kpi"><b>${dn.size}/90</b><span>Days done</span></div><div class="kpi"><b>🔥 ${streak()}</b><span>Day streak</span></div><div class="kpi"><b>${Math.round(dn.size / 90 * 100)}%</b><span>Complete</span></div></div>
+  <div class="hm">${cells}</div>
+  <div class="stage"><h3>Day ${p.d} · ${esc(p.name)}</h3><p class="mut">Week ${p.week}${p.weekly ? " · review day" : ""}${p.d === t ? " · today" : ""}</p>${p.tasks.map(x => `<div class="task"><b>${esc(x[0])}</b><br>${esc(x[1])}<div class="chips" style="margin-top:6px">${lk(x[2])}</div></div>`).join("")}<div class="chips"><button class="b pri" data-pd="${p.d}">${dn.has(p.d) ? "↩ Mark not done" : "✓ Mark day done"}</button>${p.d > 1 ? `<a class="b" href="#/plan/${p.d - 1}">← Day ${p.d - 1}</a>` : ""}${p.d < 90 ? `<a class="b" href="#/plan/${p.d + 1}">Day ${p.d + 1} →</a>` : ""}</div></div>
+  <p class="mut">Missed a day? Do not restart. Open the next square and continue. The streak is a game, the skill is the goal.</p>`
+      },
+      map() { return `<h1>Data analyst mind map</h1><p class="sub">Eight skill branches. Tap a branch to see its best links below.</p>${mindmap()}${mmPanel()}` },
+      library() {
+        return `<h1>Library</h1><p class="sub">Courses, YouTube channels, blogs, practice sites, datasets and books. Filter, search, open.</p><input class="big" id="lq" type="search" placeholder="Search: sql, pandas, Kaggle, video…" aria-label="Search library"><div class="chips">${KINDS.map(k => `<button class="chip ${k === libK ? "on" : ""}" data-lk="${k}">${k}</button>`).join("")}</div><p class="mut" id="lc">${LIB.length} resources</p><div class="grid">${LIB.map(rcard).join("")}</div>`
+      },
+
+      analytics() {
+        const by = (f) => { const m = {}; data.forEach(r => { const k = f(r); m[k] = (m[k] || 0) + 1 }); return Object.entries(m).sort((a, b) => b[1] - a[1]) };
+        const bars = (rows, unit = "") => { const mx = Math.max(1, ...rows.map(x => x[1])); return rows.map(x => `<div class="hb"><span>${esc(x[0])}</span><i style="width:${Math.round(x[1] / mx * 55) + 1}%"></i><b>${x[1]}${unit}</b></div>`).join("") || '<p class="mut">No data yet.</p>' };
+        const old = data.filter(r => (Date.now() - new Date(r.updated)) / 864e5 > 180), noLive = data.filter(r => !r.live), noCi = data.filter(r => r.ci === "none"), fail = data.filter(r => r.ci === "failing");
+        const yrs = {}; data.forEach(r => { const y = r.created.slice(0, 4); yrs[y] = (yrs[y] || 0) + r.commits }); const yr = Object.entries(yrs).sort();
+        const acts = [[fail.length, `Fix failing CI in: ${fail.map(r => r.name).join(", ")}`], [noLive.length, `${noLive.length} project(s) have no live link. Add one in OVERRIDES or the Sheet.`], [noCi.length, `${noCi.length} project(s) have no CI. Copy pages.yml into them.`], [old.length, `${old.length} project(s) not updated in 180 days. Archive or revive.`]].filter(x => x[0]);
+        return `<h1>Analytics</h1><p class="sub">One view of my GitHub, YouTube, blog, Keep and Drive. Repo numbers are live. The other sources are analysed in the Colab notebook.</p>${kpis()}
+  <h2>Repositories by language</h2>${bars(by(r => r.lang))}
+  <h2>Commits by year of creation</h2>${bars(yr)}
+  <h2>Decisions for this week</h2>${acts.length ? `<ul>${acts.map(a => `<li>${esc(a[1])}</li>`).join("")}</ul>` : '<p class="ok">Nothing urgent. Keep shipping.</p>'}
+  <h2>Data sources</h2><div class="soc">${SOURCES.map(s => `<div class="kpi"><b style="font-size:16px;font-weight:500">${s.i} ${esc(s.n)}</b><span>${esc(s.how)}</span><div class="chips"><a class="b pri" href="${esc(s.u)}" target="_blank" rel="noopener">Open</a></div></div>`).join("")}</div>
+  <h2>Colab notebook</h2><p>Open <code>colab/Portfolio_Analytics.ipynb</code> in Google Colab and run all cells. It joins the five sources and writes a Decisions sheet.</p>`
+      },
+      path() {
+        return `<h1>Entrepreneur path</h1><p class="sub">PBL project → dream project → first venture. Six stages, each with your duty as the trainer and trusted places to learn.</p>` +
+          PATH.map(p => `<div class="stage"><h3>${esc(p.s)}</h3><p>${esc(p.g)}</p><div class="duty"><b>My duty:</b> ${esc(p.d)}</div><div class="chips">${links(p.l)}</div></div>`).join("") +
+          `<h2>Inspiration</h2><div class="chips">${links([["A. P. J. Abdul Kalam", "https://en.wikipedia.org/wiki/A._P._J._Abdul_Kalam"], ["Startup India", "https://www.startupindia.gov.in/"], ["Y Combinator Startup School", "https://www.startupschool.org/"], ["Paul Graham essays", "https://paulgraham.com/articles.html"]])}</div>`
+      },
+      home() {
+        const top = [...data].sort((a, b) => score(b) - score(a)).slice(0, 3);
+        return `${hero()}${profile()}${kpis()}
+  <h2>Agent suggestion</h2><div class="agent"><span style="font-size:28px">✨</span><div><b>Start with these ${top.length} projects.</b><div class="mut" style="font-size:13px;margin-top:2px">Ranked by stars, commits, freshness, live status and CI health.</div><div class="chips" style="margin-top:10px"><a class="chip" href="#/priority">See full ranking</a></div></div></div>
+  <h2>Top priority</h2><div class="grid">${top.map(card).join("")}</div>`
+      },
+      timeline() {
+        const rows = data.filter(matches).sort((a, b) => new Date(b.created) - new Date(a.created)), by = {};
+        rows.forEach(r => (by[r.created.slice(0, 4)] ??= []).push(r));
+        return `<h1>Projects</h1><p class="sub">Every repository, newest year first. <a href="#/priority">Sort by priority</a></p>` + (Object.keys(by).sort((a, b) => b - a).map(y => `<div class="year">${y}<small>${by[y].length} project${by[y].length > 1 ? "s" : ""}</small></div><div class="grid">${by[y].map(card).join("")}</div>`).join("") || '<p class="mut">No projects match.</p>')
+      },
+      priority() {
+        const rows = data.filter(matches).sort((a, b) => score(b) - score(a));
+        return `<h1>Priority</h1><p class="sub">My must-see projects, highest score first.</p><div class="grid">${rows.map(card).join("") || '<p class="mut">No projects match.</p>'}</div>`
+      },
+      stem() { return `<h1>STEM training</h1><p class="sub">What I teach and build, with my current depth in each track.</p><div class="grid">${STEM.map(x => `<div class="kpi"><b style="font-size:17px;font-weight:500">${x.t}</b><span>${x.d}</span><div class="pbar"><i style="width:${x.p}%"></i></div><span>${x.p}% depth</span></div>`).join("")}</div><h2>STEM projects</h2><div class="grid">${data.filter(r => r.cat === "STEM").map(card).join("") || '<p class="mut">Set category = STEM on a project row in your Google Sheet.</p>'}</div><h2>STEM ladder: district to international</h2><p class="sub">Know every level so you can guide students upward. Dates and rules change each year, so always confirm on the official site.</p>${LADDER.map(x => `<div class="lv"><h3>${esc(x.lv)}</h3><p>${esc(x.d)}</p><div class="chips">${links(x.l)}</div></div>`).join("")}<h2>What the National Education Policy 2020 asks of STEM teaching</h2><ul>${NEP.map(x => `<li>${esc(x)}</li>`).join("")}</ul><div class="chips"><a class="chip" href="https://www.education.gov.in/nep/about-nep" target="_blank" rel="noopener">Read about NEP 2020</a></div>` },
+      learn() {
+        const link = (u, l) => safe(u) ? `<a class="b pri" data-act="repo" href="${esc(u)}" target="_blank" rel="noopener">${l}</a>` : "";
+        const box = (t, sub, btns) => `<div class="kpi"><b style="font-size:16px;font-weight:500">${esc(t)}</b><span>${esc(sub)}</span><div class="chips">${btns}</div></div>`;
+        const sec = (h, a, f) => `<h2>${h}</h2>` + (a.length ? `<div class="soc">${a.map(f).join("")}</div>` : '<p class="mut">Nothing yet. Add rows in your Google Sheet.</p>');
+        return `<h1>Learn</h1><p class="sub">Official docs I study, blogs, videos and Kaggle work. Maintained in my Google Sheet.</p>` +
+          sec("Learning log (official URLs)", [...RES.Learning].sort((a, b) => String(b.date).localeCompare(String(a.date))), x => box(x.topic, `${x.date || ""} · ${x.hours || 0} h · ${x.status || ""}`, link(x.official_url, "Official docs"))) +
+          sec("Blogs", RES.Blogs, x => box(x.title, `${x.platform || ""} ${x.published || ""}`, link(x.url, "Read"))) +
+          sec("Videos", RES.Videos, x => box(x.title, x.published || "", link(x.youtube_url, "▶ Watch"))) +
+          sec("Kaggle", RES.Kaggle, x => box(x.title, x.topic || "", link(x.dataset_url, "Dataset") + link(x.notebook_url, "Notebook")))
+      },
+      media() { return `<h1>Media</h1><p class="sub">Photos from training, workshops and events. Tap Zoom to view full size.</p><div class="grid">${MEDIA.map((m, i) => tile(m, i, "m")).join("")}</div>` },
+      certs() { return `<h1>Certificates</h1><p class="sub">Verified learning. Each card can zoom, verify and copy the certificate ID.</p><div class="grid">${CERTS.map((m, i) => tile(m, i, "c")).join("")}</div>` },
+      connect() { return `<h1>Connect</h1><p class="sub">Find me, follow my work, or hire me for training.</p><p class="mut">More: <a href="#/media">Media</a> · <a href="#/certs">Certificates</a> · <a href="#/priority">Projects by priority</a>${SHEET_URL ? ` · <a href="${esc(SHEET_URL)}" target="_blank" rel="noopener">Google Sheet ↗</a>` : ""}</p><div class="soc">${SOCIAL.map(x => `<div class="kpi"><b style="font-size:17px;font-weight:500">${x[1]} ${x[0]}</b><span>${x[2].replace("https://", "")}</span><div class="chips"><a class="b pri" data-act="repo" href="${x[2]}" target="_blank" rel="noopener">Open</a><button class="b flat" data-act="copy" data-v="${x[2]}">⧉ Copy</button></div></div>`).join("")}<div class="kpi"><b style="font-size:17px;font-weight:500">📄 Resume</b><span>PDF, updated regularly</span><div class="chips"><a class="b pri" data-act="repo" href="resume/Rizwan-Ali-Resume.pdf" target="_blank" rel="noopener">View</a><a class="b flat" data-act="repo" href="resume/Rizwan-Ali-Resume.pdf" download>Download</a></div></div></div>` },
+      p(name) {
+        const r = find(name); if (!r) return '<h1>Not found</h1><a href="#/home">Back home</a>';
+        const body = {
+          overview: `<p>${esc(r.desc)}</p><div class="kv"><span>Created</span><b>${fmt(r.created)}</b><span>Last updated</span><b>${fmt(r.updated)}</b><span>Language</span><b>${esc(r.lang)}</b><span>Priority score</span><b>${score(r)}</b></div>`,
+          metadata: `<div class="kv"><span>Commits</span><b>${r.commits}</b><span>Stars</span><b>${r.stars}</b><span>Active span</span><b>${Math.round((new Date(r.updated) - new Date(r.created)) / 864e5)} days</b><span>Topics</span><b>${r.topics.map(t => "#" + esc(t)).join(" ")}</b></div>`,
+          cicd: `<div class="pipe"><i>Commit</i>→<i class="${r.ci === "passing" ? "ok" : r.ci === "failing" ? "bad" : ""}">Build &amp; test: ${r.ci}</i>→<i>${r.live ? "Deploy ✓" : "Deploy –"}</i></div><p class="mut">${r.ci === "none" ? "No pipeline yet: a good next learning task." : "Pipeline status is read from GitHub Actions."}</p>`,
+          tricks: `<div class="chips">${r.tricks.map(t => `<span class="chip on">${esc(t)}</span>`).join("")}</div><pre>// Event delegation: one listener, many buttons\ndocument.addEventListener("click", e => {\n  const act = e.target.closest("[data-act]");\n  if (act) return handleAction(act);\n  const card = e.target.closest("[data-go]");\n  if (card) location.hash = card.dataset.go;\n});</pre>`
+        }[tab];
+        return `<div class="crumb"><a href="#/timeline">Projects</a> › ${esc(r.name)}</div><h1>${esc(r.name)}</h1><p class="sub">${ciBadge(r)} · ⭐ ${r.stars}</p>
+  <div class="det"><div><div class="frame"><div class="bar"><span>🔒</span>${esc(r.live || "not deployed")}</div><img src="${shot(r)}" alt="Live screenshot of ${esc(r.name)}"></div>
+  <div class="chips" style="margin-top:12px"><a class="b pri" href="${esc(r.url)}" target="_blank" rel="noopener">⌥ Repo</a>${r.live ? `<a class="b live" href="${esc(r.live)}" target="_blank" rel="noopener">● Live</a>` : `<span class="b off">● No live URL</span>`}<button class="b flat" data-act="copy" data-v="git clone ${esc(r.url)}">⧉ Copy clone</button></div></div>
+  <div><div class="tabs" role="tablist">${[["overview", "Overview"], ["metadata", "Metadata"], ["cicd", "CI/CD"], ["tricks", "Code tricks"]].map(t => `<button class="tab ${tab === t[0] ? "on" : ""}" role="tab" data-tab="${t[0]}">${t[1]}</button>`).join("")}</div>${body}</div></div>`
+      }
+    };
+
+    /* ============ ROUTER ============ */
+    function route() {
+      const [, page = "home", arg] = location.hash.split("/");
+      const key = views[page] ? page : "home";
+      clearInterval(window.__hud);
+      try { $("#view").innerHTML = key === "p" ? views.p(decodeURIComponent(arg || "")) : views[key](); if (key === "home") hud() }
+      catch (err) { $("#view").innerHTML = `<h1>Something is missing</h1><p>${esc(err.message)}</p><p>Please hard refresh (Ctrl+F5). If this keeps happening, open the browser console (F12) and send me the red error.</p>` }
+      document.querySelectorAll("#rail a").forEach(a => a.classList.toggle("on", a.dataset.r === (key === "p" ? "timeline" : key)));
+      scrollTo(0, 0);
+    }
+    addEventListener("hashchange", () => { tab = "overview"; route() });
+
+    /* ============ ONE delegated listener ============ */
+    document.addEventListener("click", e => {
+      const act = e.target.closest("[data-act]");
+      if (act) { // nested buttons: handled here, card navigation never fires
+        if (act.dataset.act === "meta") { const c = act.closest(".card"), o = c.classList.toggle("open"); act.setAttribute("aria-expanded", o); act.textContent = o ? "✕ Hide" : "ⓘ Metadata" }
+        if (act.dataset.act === "copy") { navigator.clipboard?.writeText(act.dataset.v).then(() => toast("Copied: " + act.dataset.v), () => toast("Copy blocked here")).catch(() => { }) }
+        if (act.dataset.act === "zoom") { const i = $("#lbi"); i.onerror = () => { i.onerror = null; i.src = act.dataset.ph }; i.src = act.dataset.src; $("#lb").classList.add("show") }
+        if (act.getAttribute("href") === "#") e.preventDefault();
+        return
+      }
+      if (e.target.closest("[data-close]")) { $("#lb").classList.remove("show"); return }
+      const t = e.target.closest("[data-tab]"); if (t) { tab = t.dataset.tab; route(); return }
+      const qb = e.target.closest("[data-q]"); if (qb) { $("#q").value = qb.dataset.q; location.hash = "#/timeline"; route(); return }
+      const c = e.target.closest("[data-go]"); if (c) location.hash = c.dataset.go
+    });
+    document.addEventListener("keydown", e => { if (e.key === "Escape") $("#lb").classList.remove("show"); const c = e.target.closest?.(".card"); if (c && e.target === c && e.key === "Enter") location.hash = c.dataset.go });
+    let deb; $("#q").addEventListener("input", () => { clearTimeout(deb); deb = setTimeout(() => { if (!/^#\/(timeline|priority)/.test(location.hash)) location.hash = "#/timeline"; else route() }, 250) }); // debounce trick
+    $("#theme").onclick = () => { const d = document.documentElement, dark = getComputedStyle(d).colorScheme === "dark"; d.dataset.theme = dark ? "light" : "dark" };
+
+    /* ============ BOOT ============ */
+    (async () => {
+      data = SAMPLE;
+      try {
+        if (APPS_SCRIPT_URL) { data = fromSheet(await (await fetch(APPS_SCRIPT_URL)).json()) }
+        else if (location.protocol.startsWith("http")) { // hosted on GitHub Pages: read public repos directly
+          const r = await fetch(`https://api.github.com/users/${PROFILE.ghUser}/repos?per_page=100&sort=created`);
+          if (r.ok) { const j = await r.json(); if (j.length) data = j.filter(x => !x.fork).map(x => ({ name: x.name, desc: x.description || "No description yet.", created: x.created_at.slice(0, 10), updated: x.pushed_at.slice(0, 10), lang: x.language || "Other", stars: x.stargazers_count, commits: 0, ci: "none", live: liveOf(x), url: x.html_url, topics: x.topics || [], tricks: [x.language || "Code"], shot: liveOf(x) ? `https://image.thum.io/get/width/800/${liveOf(x)}` : "" })) }
+        }
+      } catch (e) { console.warn("Using sample data", e) }
+      data = data.map(r => ({ key: r.id || r.name, cat: "Project", ...r, ...(OVERRIDES[r.repoName || r.name] || {}) }));
+      route()
+    })();
+  </script>
+</body>
+
+</html>
