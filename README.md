@@ -11,16 +11,20 @@ A single page website built by **Rizwan Ali**, STEM trainer in Lucknow. It does 
 Live site: https://khanriyazi.in · GitHub: https://github.com/KhanRiyazi · LinkedIn: https://www.linkedin.com/in/rizwan-ali-389660156/ · Kaggle: https://www.kaggle.com/affiliatemath · YouTube: https://www.youtube.com/@ThisOne-007
 
 ## Pages
+The side menu has three LMS sections: **Baseline** (Home, Day by day, Mind map, Library), **Midline** (Markets, Projects, Analytics) and **Endline** (STEM, Founder path, Earn, Connect). The Home hero shows which phase of the 90 days you are in.
+
 | Page | What it gives you |
 |---|---|
 | Home | Command-deck hero, profile, KPIs, top projects |
 | **Day by day** | 90 day plan generated from the library. Start date, progress heatmap, streak, daily Learn / Do / Reflect tasks, weekly review |
-| **Mind map** | 8 skill branches (Spreadsheets, Python, pandas, SQL, Statistics, Visualization, Projects, Career). Tap a branch for its links |
+| **Mind map** | 9 branches: Spreadsheets, Python, pandas, SQL, Statistics, Visualization, Projects, Career and **Certificates** (the five Google Career Certificates from Grow with Google India in a suggested order, tied to the 90 day plan, with a build task after each one). On phones the map becomes a tap list |
 | **Library** | Courses, YouTube channels, blogs, practice sites, datasets, books. Filter by type, search by word |
+| **Earn** | Learn → Earn: six ways to earn while learning, rate calculator, income tracker, proposal template. No income is guaranteed |
 | **Markets lab** | Analyse any price CSV, SIP planner, IPO check, intraday position size, mutual fund search, IT-world companies and data, decision journal, and the embedded [MarketMind-AI](https://khanriyazi.github.io/MarketMind-AI/) app. Educational, not investment advice |
 | Analytics | Repo KPIs, charts, weekly decisions, data sources |
 | Entrepreneur path | 6 stages: problem, PBL project, dream project, user test, brand, first venture |
 | STEM | Training tracks, STEM ladder (district, Uttar Pradesh, national, international), NEP 2020 notes |
+| STEM (Endline) | Training tracks, a 6-level **project journey from class to school, district, state, national and international**, the STEM ladder, and NEP 2020 notes |
 | 🧭 Mentor button | Next step, roadmap checklist, search helper, AI guides, daily duty checklist |
 
 Progress is saved in your own browser (localStorage). Nothing is sent anywhere.
@@ -32,9 +36,16 @@ Progress is saved in your own browser (localStorage). Nothing is sent anywhere.
 | `apps-script/Code.gs`, `Editor.html` | Backend: tables, CRUD, GitHub sync, web API |
 | `colab/Portfolio_Analytics.ipynb` | Joins GitHub, Blogger, YouTube, Drive, Keep and writes a Decisions sheet |
 | `.github/workflows/pages.yml` | CI (tests) then CD (deploy to GitHub Pages) |
-| `scripts/test.js`, `package.json` | The automated tests that CI runs |
+| `scripts/test.js`, `scripts/mobile.js`, `package.json` | The automated tests that CI runs |
 | `.github/workflows/links.yml` | Weekly broken link check |
 | `assets/`, `resume/` | Images and resume PDF |
+
+## YouTube video (Home, profile card)
+The profile card on Home shows your latest YouTube uploads where the resume button used to be. It loads only when someone presses play. The resume PDF is linked from the Connect page. Settings are near the top of the script in `index.html`:
+```js
+const YT_CHANNEL_ID = "UCeP-xj1MRUmon_7aL0VaUXg", YT_VIDEO_ID = "";
+```
+To pin one video instead of the latest uploads, open the video on YouTube, copy the 11 characters after `v=` in the address, and paste them between the quotes of `YT_VIDEO_ID`. Clear it to go back to latest uploads.
 
 ## Add a resource
 Open `index.html`, search for `const LIB`, and add one row:
@@ -64,14 +75,17 @@ Every push and pull request runs **CI**: `npm test` opens the site in a simulate
 - the page script has no syntax errors and no local file is missing,
 - every page renders (home, plan, map, library, markets, STEM, projects, path, analytics, connect, media, certificates, project detail),
 - there are **no buttons inside buttons or links**,
-- navigation stays at 12 items or fewer and the hero keeps 3 buttons or fewer.
+- navigation stays at 12 items or fewer and the hero keeps 3 buttons or fewer,
+- **mobile:** a real Chromium browser opens every page at 320, 360, 375, 414 and 768 px wide and fails the build if anything scrolls sideways.
 
-Only when all checks pass and the push is on `main`, **CD** publishes the site to GitHub Pages. A pull request is tested but never deployed. A weekly job (`links.yml`) checks every link in the repo.
+Only when both test jobs pass and the push is on `main`, **CD** publishes the site to GitHub Pages. A pull request is tested but never deployed. A weekly job (`links.yml`) checks every link in the repo.
 
 Run the same tests on your own computer:
 ```bash
 npm install
 npm test
+npx playwright install chromium
+npm run test:mobile
 ```
 
 ## Deploy

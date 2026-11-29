@@ -21,8 +21,18 @@ jobs:
           node-version: 20
       - run: npm install --no-audit --no-fund
       - run: npm test
-  deploy:                    # CD: only after tests pass, only from main
-    needs: test
+  mobile:                    # CI: real browser at phone and tablet widths
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: npm install --no-audit --no-fund
+      - run: npx playwright install --with-deps chromium
+      - run: npm run test:mobile
+  deploy:                    # CD: only after both test jobs pass, only from main
+    needs: [test, mobile]
     if: github.event_name != 'pull_request'
     runs-on: ubuntu-latest
     environment:

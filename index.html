@@ -777,6 +777,75 @@
     .card{cursor:default}.card h3 a{color:var(--text)}.card h3 a:hover{color:var(--blue)}
     .row2{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
     main{padding-bottom:110px}
+
+    /* ===== v7: fully mobile responsive ===== */
+    html{-webkit-text-size-adjust:100%}img,svg,video,iframe{max-width:100%}
+    pre{white-space:pre-wrap;word-break:break-word}
+    .mml{display:none}
+    .tb{display:block;overflow-x:auto;-webkit-overflow-scrolling:touch}
+    .det>*,.grid>*,.kpis>*{min-width:0}.frame{max-width:100%}
+    @media (max-width:820px){
+      .top{flex-wrap:wrap;height:auto;gap:8px;padding:8px 12px calc(8px)}
+      .top .search{order:3;flex:1 1 100%;max-width:none;margin:0}
+      .top .logo{flex:1 1 auto;min-width:0}
+      .top .b{padding:8px 12px}
+      main{padding:14px 12px 150px}
+      h1{font-size:24px}.jv h1{font-size:24px}
+      .fab{bottom:calc(76px + env(safe-area-inset-bottom,0px));right:12px;padding:12px 16px}
+      .mp{left:8px;right:8px;width:auto;bottom:calc(130px + env(safe-area-inset-bottom,0px));max-height:calc(100vh - 220px);max-height:calc(100dvh - 220px)}
+      .b,.chip,.ib,.rail a{min-height:44px}.b,.chip{display:inline-flex;align-items:center;justify-content:center}
+      input,select,textarea{font-size:16px}
+      .fm{grid-template-columns:1fr 1fr}
+      .kpis{grid-template-columns:repeat(2,minmax(0,1fr))}
+      .tabs2{flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px;-webkit-overflow-scrolling:touch}.tabs2 .chip{flex-shrink:0}
+    }
+    @media (max-width:700px){
+      svg.mm{display:none}
+      .mml{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:6px 0 14px}
+      .mml .b{flex-direction:column;align-items:flex-start;text-align:left;height:auto;padding:10px 12px;gap:4px;white-space:normal}
+      .mml small{font-weight:400;opacity:.85;font-size:11px;line-height:1.35}
+      .hm{grid-template-columns:repeat(auto-fill,minmax(30px,1fr))}
+    }
+    @media (max-width:420px){.fm,.mml{grid-template-columns:1fr}.jv{padding:22px 16px}}
+
+    /* ===== v8: metadata disclosure + hero video ===== */
+    .md{margin:10px 0 0}
+    .md summary{list-style:none;cursor:pointer;display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border-radius:99px;background:var(--blueSoft);color:var(--blue);font-weight:600;font-size:13px;min-height:36px}
+    .md summary::-webkit-details-marker{display:none}.md[open] summary{background:var(--blue);color:var(--bg)}
+    .md .kv{margin-top:10px}
+    .jv{grid-template-columns:minmax(0,1fr) minmax(0,320px)}
+    .yv{position:relative;z-index:1;min-width:0}
+    .yv .box{position:relative;aspect-ratio:16/9;border-radius:14px;overflow:hidden;border:1px solid #1b9fcf;background:#02121c;box-shadow:0 0 22px rgba(0,190,255,.25)}
+    .yv iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+    .yp{position:absolute;inset:0;width:100%;border:0;background:radial-gradient(circle at 50% 40%,#0b3a55,#02121c);color:#e6f7ff;display:grid;place-content:center;justify-items:center;gap:2px;cursor:pointer;font:inherit}
+    .yp span{font-size:38px;line-height:1;color:#4fe0ff}.yp b{font-size:14px}.yp small{color:#7fc6df;font-size:12px}.yp:hover span{transform:scale(1.12)}
+    .yl{display:inline-block;margin-top:8px;color:#4fe0ff;font-size:13px}
+    @media (max-width:760px){.jv{grid-template-columns:1fr}.yv{max-width:480px}}
+
+    /* ===== v9: spinning circle back, equal action buttons, calm single-page sidebar ===== */
+    .jv{grid-template-columns:minmax(0,1fr) 160px}
+    .jv .reactor{display:grid;position:relative;right:auto;top:auto;margin:0;justify-self:center}
+    @media (max-width:760px){
+      .jv{grid-template-columns:1fr}
+      .jv .reactor{width:92px;height:92px;order:-1;justify-self:start}
+      .jv .reactor i:nth-child(1){inset:9px}.jv .reactor i:nth-child(2){inset:22px}.jv .reactor b{width:22px;height:22px}
+    }
+    .acts3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:12px}
+    .acts3 .b{width:100%;min-height:40px;padding:8px 4px;font-size:13px;white-space:nowrap;display:inline-flex;align-items:center;justify-content:center;text-align:center}
+    .prof .yv{flex:0 1 340px;min-width:240px;max-width:100%}
+    .prof .yl{color:var(--blue)}
+    .rail{max-height:calc(100vh - 70px);overflow-y:auto}
+    .rail a{border-radius:0;background:none;border-left:3px solid transparent;padding:9px 16px 9px 18px;font-weight:500}
+    .rail a:hover{background:none;color:var(--blue)}
+    .rail a.on{background:none;border-left-color:var(--blue);color:var(--blue);font-weight:700}
+    .rh{margin:16px 0 4px 21px;font-size:11px;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);font-weight:700}
+    .rail .rh:first-child{margin-top:4px}
+    @media (max-width:820px){
+      .rh{display:none}
+      .rail{max-height:none;overflow-y:hidden;overflow-x:auto}
+      .rail a{border-left:0;border-top:3px solid transparent;padding:6px 10px;border-radius:0}
+      .rail a.on{border-top-color:var(--blue)}
+    }
   </style>
 </head>
 
@@ -787,20 +856,23 @@
         Workspace</span></div>
     <label class="search"><span aria-hidden="true">🔍</span><input id="q" type="search"
         placeholder="Search projects, or ask: “live”, “failing”, “python”…" aria-label="Search"></label>
-    <a class="b pri" id="rs" href="resume/Rizwan-Ali-Resume.pdf" target="_blank" rel="noopener">📄 Resume</a>
     <button class="ib" id="theme" title="Toggle theme" aria-label="Toggle theme">🌓</button>
   </header>
   <div class="shell">
     <nav class="rail" id="rail" aria-label="Main">
+      <p class="rh">Baseline · Learn</p>
       <a href="#/home" data-r="home">🏠 <span>Home</span></a>
       <a href="#/plan" data-r="plan">📅 <span>Day by day</span></a>
       <a href="#/map" data-r="map">🗺️ <span>Mind map</span></a>
       <a href="#/library" data-r="library">📚 <span>Library</span></a>
+      <p class="rh">Midline · Practice</p>
       <a href="#/markets" data-r="markets">💹 <span>Markets</span></a>
-      <a href="#/stem" data-r="stem">🔬 <span>STEM</span></a>
       <a href="#/timeline" data-r="timeline">🗂️ <span>Projects</span></a>
-      <a href="#/path" data-r="path">🚀 <span>Founder path</span></a>
       <a href="#/analytics" data-r="analytics">📈 <span>Analytics</span></a>
+      <p class="rh">Endline · Prove and earn</p>
+      <a href="#/stem" data-r="stem">🔬 <span>STEM: class to national</span></a>
+      <a href="#/path" data-r="path">🚀 <span>Founder path</span></a>
+      <a href="#/earn" data-r="earn">💰 <span>Earn</span></a>
       <a href="#/connect" data-r="connect">🔗 <span>Connect</span></a>
     </nav>
     <main id="view" tabindex="-1"></main>
@@ -820,8 +892,8 @@
     Row: [title, url, kind, branch, by]
    kind: video | blog | course | practice | data | book | tool
    branch: 0 Spreadsheets, 1 Python, 2 pandas, 3 SQL, 4 Statistics, 5 Visualization, 6 Projects and data, 7 Career */
-const BRANCHES = ["Spreadsheets", "Python", "pandas and cleaning", "SQL", "Statistics", "Visualization and BI", "Projects and data", "Career"];
-const LEAVES = [["Clean data", "Pivot tables", "Formulas", "Charts"], ["Variables", "Loops", "Functions", "Files and CSV"], ["DataFrames", "groupby", "Missing values", "Merge"], ["SELECT", "JOIN", "GROUP BY", "Window functions"], ["Mean and spread", "Correlation", "Sampling", "A/B tests"], ["Chart choice", "Dashboards", "Storytelling", "Power BI"], ["Find data", "Ask a question", "Analyse", "Publish"], ["Resume", "Portfolio", "Interviews", "Network"]];
+const BRANCHES = ["Spreadsheets", "Python", "pandas and cleaning", "SQL", "Statistics", "Visualization and BI", "Projects and data", "Career", "Certificates"];
+const LEAVES = [["Clean data", "Pivot tables", "Formulas", "Charts"], ["Variables", "Loops", "Functions", "Files and CSV"], ["DataFrames", "groupby", "Missing values", "Merge"], ["SELECT", "JOIN", "GROUP BY", "Window functions"], ["Mean and spread", "Correlation", "Sampling", "A/B tests"], ["Chart choice", "Dashboards", "Storytelling", "Power BI"], ["Find data", "Ask a question", "Analyse", "Publish"], ["Resume", "Portfolio", "Interviews", "Network"], ["Google courses", "Python", "Machine learning", "Cloud"]];
 const LIB = [
   ["Google Data Analytics Certificate", "https://www.coursera.org/professional-certificates/google-data-analytics", "course", 0, "Google"],
   ["Google Sheets help", "https://support.google.com/docs/", "tool", 0, "Google"],
@@ -882,6 +954,9 @@ const LIB = [
   ["KDnuggets", "https://www.kdnuggets.com/", "blog", 7, "KDnuggets"],
   ["Towards Data Science", "https://towardsdatascience.com/", "blog", 7, "Medium"],
   ["Kaggle discussions", "https://www.kaggle.com/discussions", "blog", 7, "Kaggle"],
+  ["Google Data Analytics Certificate (Grow with Google India)", "https://grow.google/intl/en_in/data-analytics-course/", "course", 0, "Google"],
+  ["Google AI Essentials", "https://grow.google/intl/en_in/ai-essentials/", "course", 7, "Google"],
+  ["Grow with Google: all courses", "https://grow.google/intl/en_in/learn-skills/", "course", 7, "Google"],
   ["Stack Overflow Developer Survey", "https://survey.stackoverflow.co/", "data", 6, "Stack Overflow"],
   ["TIOBE Index (language popularity)", "https://www.tiobe.com/tiobe-index/", "data", 6, "TIOBE"],
   ["GitHub Octoverse", "https://octoverse.github.com/", "data", 6, "GitHub"],
@@ -926,7 +1001,9 @@ const LIB = [
   <a class="shot" href="${href}" aria-label="Open details of ${esc(r.name)}"><img src="${shot(r)}" alt="Screenshot of ${esc(r.name)}" loading="lazy" onerror="this.onerror=null;this.src='${shot({ name: r.name })}'"></a>
   <div class="cb"><h3><a href="${href}">${esc(r.name)}</a></h3><p>${esc(r.desc)}</p>
    <div><span class="tag">${esc(r.lang)}</span>${r.topics.slice(0, 3).map(t => `<span class="tag">#${esc(t)}</span>`).join("")}</div>
-   <div class="row2"><a class="b pri" data-act="repo" href="${esc(r.url)}" target="_blank" rel="noopener">Repo ↗</a>${r.live ? `<a class="b live" data-act="live" href="${esc(r.live)}" target="_blank" rel="noopener">Live ↗</a>` : ""}</div></div></article>`
+   <div class="acts3"><button class="b pri" data-act="meta" aria-expanded="false">ⓘ Metadata</button><a class="b" data-act="repo" href="${esc(r.url)}" target="_blank" rel="noopener">⌥ Repo ↗</a>${r.live ? `<a class="b live" data-act="live" href="${esc(r.live)}" target="_blank" rel="noopener">● Live ↗</a>` : `<span class="b off" data-act="none">● No live</span>`}</div>
+   <div class="meta"><div class="kv"><span>Created</span><b>${fmt(r.created)}</b><span>Updated</span><b>${fmt(r.updated)}</b><span>Commits</span><b>${r.commits}</b><span>Stars</span><b>${r.stars}</b><span>CI</span><b>${ciBadge(r)}</b><span>Priority</span><b>${score(r)}</b></div><div class="row"><button class="b flat" data-act="copy" data-v="git clone ${esc(r.url)}">⧉ Copy clone</button><a class="b flat" data-act="repo" href="${esc(r.url)}/commits" target="_blank" rel="noopener">Commits</a><a class="b flat" data-act="repo" href="${esc(r.url)}/issues" target="_blank" rel="noopener">Issues</a></div></div>
+  </div></article>`
     }
     const kpis = () => {
       const ci = data.filter(r => r.ci !== "none"), p = ci.filter(r => r.ci === "passing").length;
@@ -955,7 +1032,7 @@ const LIB = [
       const img = m.img || m.c; const ph = shot({ name: m.t + kind });
       return `<article class="card" style="animation-delay:${i * 50}ms"><div class="shot"><img src="${img}" alt="${esc(m.t)}" loading="lazy" onerror="this.onerror=null;this.src='${ph}'"><div class="acts"><button class="b pri" data-act="zoom" data-src="${img}" data-ph="${ph}">⤢ Zoom</button>${m.verify ? `<a class="b live" data-act="repo" href="${esc(m.verify)}" target="_blank" rel="noopener">✓ Verify</a>` : ""}${m.id ? `<button class="b" data-act="copy" data-v="${esc(m.id)}">⧉ ID</button>` : ""}</div></div><div class="cb"><h3>${esc(m.t)}</h3><p>${esc(m.org || "")}${m.date ? " · " + fmt(m.date) : ""}</p></div></article>`
     };
-    const profile = () => `<div class="prof"><div class="av">R</div><div style="flex:1;min-width:220px"><h1 style="margin:0">${PROFILE.name}</h1><p class="sub" style="margin:2px 0 10px">${PROFILE.role}</p><div class="chips">${SOCIAL.map(x => `<a class="chip" href="${x[2]}" target="_blank" rel="noopener">${x[1]} ${x[0]}</a>`).join("")}</div></div><a class="b pri" href="resume/Rizwan-Ali-Resume.pdf" target="_blank" rel="noopener">📄 Download resume</a></div>`;
+    const profile = () => `<div class="prof"><div class="av">R</div><div style="flex:1;min-width:220px"><h1 style="margin:0">${PROFILE.name}</h1><p class="sub" style="margin:2px 0 10px">${PROFILE.role}</p><div class="chips">${SOCIAL.map(x => `<a class="chip" href="${x[2]}" target="_blank" rel="noopener">${x[1]} ${x[0]}</a>`).join("")}</div></div>${ytBox()}</div>`;
     const safe = u => /^https?:\/\//i.test(u || "") ? u : "";
     function fromSheet(j) {
       RES = { Learning: j.Learning || [], Blogs: j.Blogs || [], Videos: j.Videos || [], Kaggle: j.Kaggle || [] };
@@ -1026,9 +1103,15 @@ const LIB = [
     const store = { get: k => { try { return localStorage.getItem(k) } catch (e) { return null } }, set: (k, v) => { try { localStorage.setItem(k, v) } catch (e) { } } };
     const links = a => a.map(x => `<a class="chip" href="${esc(x[1])}" target="_blank" rel="noopener">${esc(x[0])}</a>`).join("");
 
+    /* YouTube: shows your latest uploads. To pin ONE video instead, paste its 11-character ID below. */
+    const YT_CHANNEL_ID = "UCeP-xj1MRUmon_7aL0VaUXg", YT_VIDEO_ID = "", YT_CHANNEL_URL = "https://www.youtube.com/@ThisOne-007";
+    const ytSrc = (auto) => "https://www.youtube-nocookie.com/embed/" + (YT_VIDEO_ID ? YT_VIDEO_ID + "?" : "videoseries?list=UU" + YT_CHANNEL_ID.slice(2) + "&") + "rel=0&modestbranding=1" + (auto ? "&autoplay=1" : "");
+    document.addEventListener("click", e => { const p = e.target.closest("[data-yt]"); if (!p) return; p.closest(".box").innerHTML = `<iframe src="${ytSrc(true)}" title="ThisOne-007 on YouTube" allow="accelerometer; autoplay; clipboard-write; encrypted-media; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>` });
+    const phase = () => dayNum() <= 30 ? "BASELINE" : dayNum() <= 60 ? "MIDLINE" : "ENDLINE";
+    const ytBox = () => `<div class="yv"><div class="box"><button class="yp" data-yt="play" aria-label="Play my latest YouTube video"><span aria-hidden="true">▶</span><b>Watch my latest video</b><small>@ThisOne-007</small></button></div><a class="yl" href="${YT_CHANNEL_URL}" target="_blank" rel="noopener">Open my channel ↗</a></div>`;
     const LIBN = () => (typeof LIB !== "undefined" ? LIB.length : 0);
     const hello = () => { const hr = new Date().getHours(); return hr < 12 ? "Good morning" : hr < 17 ? "Good afternoon" : "Good evening" };
-    const hero = () => { const dn = dayStore.done().size; return `<section class="jv"><div class="jt"><p class="st" id="hud">MENTOR CORE ONLINE</p><h1>${hello()}, ${PROFILE.name.split(" ")[0]}.</h1><p>Build like Stark: learn, build, ship, own. Data analyst in 90 days, STEM trainer in Lucknow, founder of tomorrow.</p><div class="hs"><div><b>${dayNum()}</b><span>DAY OF 90</span></div><div><b>${dn}</b><span>DAYS DONE</span></div><div><b>🔥 ${streak()}</b><span>STREAK</span></div><div><b>${LIBN()}</b><span>RESOURCES</span></div></div><div class="cta"><a class="b pri" href="#/plan">📅 Today’s mission</a><a class="b" href="#/library">📚 Library</a></div></div><div class="reactor" aria-hidden="true"><i></i><i></i><b></b></div></section>` };
+    const hero = () => { const dn = dayStore.done().size; return `<section class="jv"><div class="jt"><p class="st" id="hud">MENTOR CORE ONLINE</p><h1>${hello()}, ${PROFILE.name.split(" ")[0]}.</h1><p>Build like Stark: learn, build, ship, own. Data analyst in 90 days, STEM trainer in Lucknow, founder of tomorrow.</p><div class="hs"><div><b>${dayNum()}</b><span>DAY OF 90 · ${phase()}</span></div><div><b>${dn}</b><span>DAYS DONE</span></div><div><b>🔥 ${streak()}</b><span>STREAK</span></div><div><b>${LIBN()}</b><span>RESOURCES</span></div></div><div class="cta"><a class="b pri" href="#/plan">📅 Today’s mission</a><a class="b" href="#/library">📚 Library</a></div></div><div class="reactor" aria-hidden="true"><i></i><i></i><b></b></div></section>` };
     function hud() { const L = ["MENTOR CORE ONLINE", "DATA SYSTEMS SYNCED", "MARKETS LAB READY", `DAY ${dayNum()} MISSION LOADED`, "BUILD. SHIP. OWN."]; let i = 0; const el = $("#hud"); if (!el) return; window.__hud = setInterval(() => { i = (i + 1) % L.length; el.textContent = L[i] }, 2200) }
 
     const stepIds = LEARN.flatMap((s, i) => s.steps.map((_, j) => i + "-" + j));
@@ -1095,15 +1178,15 @@ const LIB = [
     const KINDS = ["all", "video", "blog", "course", "practice", "data", "book", "tool"];
     const rcard = x => `<div class="rc" data-k="${x.k}" data-s="${esc((x.t + " " + x.by + " " + x.k + " " + BRANCHES[x.b]).toLowerCase())}"><span class="kd">${x.k} · ${esc(BRANCHES[x.b])}</span><b>${esc(x.t)}</b><span class="mut">${esc(x.by)}</span><div class="chips"><a class="b pri" href="${esc(x.u)}" target="_blank" rel="noopener">Open ↗</a></div></div>`;
     let mmSel = 0;
-    const mmPanel = () => `<h2>${esc(BRANCHES[mmSel])}</h2><p class="sub">${LIB.filter(x => x.b === mmSel).length} resources. Start at the top.</p><div class="grid">${LIB.filter(x => x.b === mmSel).map(rcard).join("")}</div>`;
+    const mmPanel0 = () => `<h2>${esc(BRANCHES[mmSel])}</h2><p class="sub">${LIB.filter(x => x.b === mmSel).length} resources. Start at the top.</p><div class="grid">${LIB.filter(x => x.b === mmSel).map(rcard).join("")}</div>`;
     function mindmap() {
       const cx = 400, cy = 330, out = [];
       BRANCHES.forEach((n, i) => {
-        const a = i * Math.PI / 4 - Math.PI / 2, bx = cx + Math.cos(a) * 160, by = cy + Math.sin(a) * 160, col = `hsl(${i * 45},60%,42%)`;
+        const a = i * 2 * Math.PI / BRANCHES.length - Math.PI / 2, bx = cx + Math.cos(a) * 160, by = cy + Math.sin(a) * 160, col = `hsl(${i * 40},60%,42%)`;
         out.push(`<line x1="${cx}" y1="${cy}" x2="${bx}" y2="${by}" stroke="${col}" stroke-width="3"/>`);
         LEAVES[i].forEach((l, j) => {
-          const la = a + (j - 1.5) * 0.2, lx = cx + Math.cos(la) * 275, ly = cy + Math.sin(la) * 255, an = Math.cos(la) > 0.2 ? "start" : Math.cos(la) < -0.2 ? "end" : "middle";
-          out.push(`<line x1="${bx}" y1="${by}" x2="${lx}" y2="${ly}" stroke="${col}" stroke-width="1.5" opacity=".6"/><circle cx="${lx}" cy="${ly}" r="4" fill="${col}"/><text x="${lx + (an === "start" ? 8 : an === "end" ? -8 : 0)}" y="${ly + (an === "middle" ? (Math.sin(la) > 0 ? 17 : -9) : 4)}" text-anchor="${an}">${esc(l)}</text>`);
+          const la = a + (j - 1.5) * 0.16, lx = cx + Math.cos(la) * 275, ly = cy + Math.sin(la) * 255, an = Math.cos(la) > 0.2 ? "start" : Math.cos(la) < -0.2 ? "end" : "middle";
+          out.push(`<line x1="${bx}" y1="${by}" x2="${lx}" y2="${ly}" stroke="${col}" stroke-width="1.5" opacity=".6"/><circle cx="${lx}" cy="${ly}" r="4" fill="${col}"/><text x="${lx + (an === "start" ? 8 : an === "end" ? -8 : 0)}" y="${ly + (an === "middle" ? (Math.sin(la) > 0 ? 17 : -9) + (j % 2) * (Math.sin(la) > 0 ? 15 : -15) : 4)}" text-anchor="${an}">${esc(l)}</text>`);
         });
         out.push(`<g class="bn ${i === mmSel ? "sel" : ""}" data-mm="${i}" tabindex="0" role="button" aria-label="${esc(n)}"><rect x="${bx - 52}" y="${by - 17}" width="104" height="34" rx="17" fill="${col}"/><text x="${bx}" y="${by + 5}" text-anchor="middle">${esc(n.length > 14 ? n.split(" ")[0] : n)}</text></g>`);
       });
@@ -1178,7 +1261,61 @@ const LIB = [
       else if (a === "fload") { $("#fo").innerHTML = "Loading…"; try { const j = await (await fetch("https://api.mfapi.in/mf/" + encodeURIComponent(m.dataset.v))).json(), rows = j.data.slice().reverse().map(r => r.date.split("-").reverse().join("-") + "," + r.nav); fundData = "Date,Close\n" + rows.join("\n"); $("#fo").innerHTML = `<p><b>${esc(j.meta?.scheme_name || "Fund")}</b>: ${rows.length} NAV points loaded.</p><div class="chips"><button class="b pri" data-mx="fanalyse">Analyse this fund</button></div>` } catch (x) { $("#fo").innerHTML = '<p class="bad">Could not load that fund.</p>' } }
       else if (a === "fanalyse" && fundData) { $("#mkin").value = fundData; $("#mkout").innerHTML = analyse(fundData); document.querySelector('[data-mt="an"]').click() }
     });
+
+    /* ============ v7: certificate track, mobile mind-map list, Learn to Earn ============ */
+    const GCERTS = [
+      { t: "Google Data Analytics Certificate", u: "https://grow.google/intl/en_in/data-analytics-course/", when: "Start now · runs beside your whole 90 day plan", why: "Your main spine: spreadsheets, SQL, R and dashboards through projects. Many learners need three to six months, so do a little every day.", d: "After each course inside it, add one finished project to your portfolio." },
+      { t: "Google AI Essentials", u: "https://grow.google/intl/en_in/ai-essentials/", when: "Around day 60 · short", why: "A short course on using generative AI for everyday work. It suits the AI trainer path and the page says many learners finish Essentials within a month.", d: "Teach one idea from it to your class and write 3 lines about how it went." },
+      { t: "Google Business Intelligence Certificate", u: "https://grow.google/intl/en_in/data-analytics-course/", when: "After day 85 · job search", why: "Builds dashboards and reports that managers use, which fits MIS and reporting jobs. It is listed on the Data Analytics page: pick it there.", d: "Build one dashboard that answers a real question and publish the link." },
+      { t: "Google Advanced Data Analytics Certificate", u: "https://grow.google/intl/en_in/data-analytics-course/", when: "Month 5 onward", why: "Goes into Python, statistics and models. Take it only when pandas and SQL feel comfortable. It is listed on the same Data Analytics page.", d: "Finish one small prediction project and explain it in a blog post." },
+      { t: "Google AI Professional Certificate", u: "https://grow.google/intl/en_in/ai-professional/", when: "After your first job or freelance client", why: "More than 20 hands-on activities that build AI skills and a portfolio. A good way to stand out once your analyst basics are solid.", d: "Add its portfolio piece to the Projects page of this site." }
+    ];
+    const certDone = () => new Set(JSON.parse(store.get("da-cert") || "[]"));
+    const certPanel = () => { const d = certDone(); return `<h2>Google certificate track</h2><div class="q"><b>Mentor says</b><br>One course at a time. A certificate without a project is only a receipt. A project is proof. After each course, build the small thing listed under it.</div><div class="q"><b>Cost, from the Grow with Google India page</b><br>Not free forever: a 7 day free trial, then US$20 per month, self-paced. Google also lists 100,000 scholarships with NASSCOM Foundation, Tata STRIVE and Safeducate for underserved learners. Prices change, so check the page.</div><p class="sub">The five certificates in the order I suggest, tied to your 90 day plan.</p>` + GCERTS.map((c, i) => `<div class="stage"><h3>${i + 1} · ${esc(c.t)}</h3><p class="mut">${esc(c.when)}</p><p>${esc(c.why)}</p><div class="duty"><b>Build after it:</b> ${esc(c.d)}</div><div class="chips"><a class="b pri" href="${esc(c.u)}" target="_blank" rel="noopener">Open course ↗</a><label class="chip"><input type="checkbox" data-cert="${i}" ${d.has(i) ? "checked" : ""}> Completed</label></div></div>`).join("") + `<p>Official pages: <a href="https://grow.google/intl/en_in/certificates/" target="_blank" rel="noopener">Google Career Certificates ↗</a> · <a href="https://www.coursera.org/in/google-career-certificates" target="_blank" rel="noopener">Enrol on Coursera ↗</a> · <a href="https://grow.google/intl/en_in/learn-skills/" target="_blank" rel="noopener">All Grow with Google courses ↗</a>. Save every certificate PDF in Drive and add it to the Certificates tab of your Sheet.</p>` };
+    const mmPanel = () => mmSel === 8 ? certPanel() : mmPanel0();
+    const mmList = () => `<div class="mml">${BRANCHES.map((n, i) => `<button class="b ${i === mmSel ? "pri" : ""}" data-mm="${i}"><b>${esc(n)}</b><small>${LEAVES[i].map(esc).join(" · ")}</small></button>`).join("")}</div>`;
+    document.addEventListener("change", e => { const c = e.target.closest("[data-cert]"); if (!c) return; const s = certDone(); c.checked ? s.add(+c.dataset.cert) : s.delete(+c.dataset.cert); store.set("da-cert", JSON.stringify([...s])) });
+
+    const EARN = [
+      { t: "Data cleaning and dashboards", when: "From day 30", what: "Fix messy Excel or Sheets files and build a Looker Studio dashboard for a small business.", proof: "A before and after sheet plus a live dashboard link.", l: [["Upwork", "https://www.upwork.com/"], ["Fiverr", "https://www.fiverr.com/"], ["Freelancer", "https://www.freelancer.com/"]] },
+      { t: "Online tutoring", when: "Now", what: "Teach what you have just learned: spreadsheets, Python basics, school maths and STEM.", proof: "A 5 minute demo lesson on YouTube.", l: [["Preply", "https://preply.com/"], ["Wyzant", "https://www.wyzant.com/"], ["Outschool", "https://outschool.com/"], ["Tutor.com", "https://www.tutor.com/"]] },
+      { t: "Paid school workshops", when: "Now", what: "Offer a one day PBL, robotics or Python workshop to private schools and coaching centres in Lucknow.", proof: "Photos, student projects and a one page brochure.", l: [["Atal Tinkering Labs", "https://aim.gov.in/atl.php"]] },
+      { t: "Content and digital products", when: "From day 45", what: "Publish lessons on YouTube and your blog. Sell templates, notebooks or study sheets.", proof: "Ten published lessons and one downloadable template.", l: [["YouTube Partner Program", "https://support.google.com/youtube/answer/72851"], ["Google AdSense", "https://adsense.google.com/"], ["Gumroad", "https://gumroad.com/"]] },
+      { t: "Jobs and internships", when: "From day 85", what: "Apply for junior data analyst, MIS and reporting roles with your capstone link on top of the resume.", proof: "A portfolio with 3 projects and one blog post per project.", l: [["LinkedIn Jobs", "https://www.linkedin.com/jobs/"], ["Naukri", "https://www.naukri.com/"], ["Internshala", "https://internshala.com/"]] },
+      { t: "Competitions and hackathons", when: "Any time", what: "Prizes and visibility. A good project here becomes a portfolio piece.", proof: "A public notebook or repo with a short write-up.", l: [["Kaggle competitions", "https://www.kaggle.com/competitions"], ["Smart India Hackathon", "https://www.sih.gov.in/"]] }
+    ];
+    const elog = () => { try { return JSON.parse(localStorage.getItem("ea-log") || "[]") } catch (e) { return [] } };
+    const elogHTML = () => { const L = elog(), mo = today().slice(0, 7), tot = L.reduce((a, x) => a + x.a, 0), mt = L.filter(x => x.d.startsWith(mo)).reduce((a, x) => a + x.a, 0), by = {}; L.forEach(x => by[x.s] = (by[x.s] || 0) + x.a); const rows = Object.entries(by).sort((a, b) => b[1] - a[1]), mx = Math.max(1, ...rows.map(x => x[1]));
+      return `<div class="kpis"><div class="kpi"><b>${inr(mt)}</b><span>This month</span></div><div class="kpi"><b>${inr(tot)}</b><span>All time</span></div><div class="kpi"><b>${L.length}</b><span>Payments</span></div></div>` + rows.map(x => `<div class="hb"><span>${esc(x[0])}</span><i style="width:${Math.round(x[1] / mx * 55) + 1}%"></i><b>${inr(x[1])}</b></div>`).join("") + L.slice(0, 8).map((x, i) => `<div class="task"><small>${esc(x.d)} · ${esc(x.s)}</small><br><b>${inr(x.a)}</b> ${esc(x.n)}<div class="chips"><button class="b flat" data-ea="idel" data-v="${i}">Delete</button></div></div>`).join("") };
+    const PROPOSAL = "Hello [name],\nI can clean your [Excel/Google Sheet] and build a simple dashboard so you can see [sales/attendance/expenses] at a glance.\nWhat you get: a clean file, a live dashboard link, and a 10 minute walkthrough.\nTime: [3] days. Price: ₹[amount].\nHere is a similar project I built: [your link].\nCan you share a sample of the file?\nThanks, Rizwan";
+    document.addEventListener("click", e => {
+      const m = e.target.closest("[data-ea]"); if (!m) return; const a = m.dataset.ea;
+      if (a === "rate") { const t = nv("et"), hr = nv("eh"), fee = nv("ef") || 0; $("#eo").innerHTML = t > 0 && hr > 0 && fee < 90 ? `<div class="kpis"><div class="kpi"><b>${inr(t / (hr * (1 - fee / 100)))}</b><span>Hourly rate to ask</span></div><div class="kpi"><b>${inr(t / (hr * (1 - fee / 100)) * 3)}</b><span>A 3 hour job</span></div></div><p class="mut">Rate = target ÷ (billable hours × (1 − fees and tax)). Early on, your real rate may be lower. Raise it after each happy client.</p>` : '<p class="bad">Enter a target, hours, and a fee under 90.</p>' }
+      else if (a === "isave") { const am = nv("ea"); if (!(am > 0)) { toast("Enter an amount"); return } const L = elog(); L.unshift({ d: today(), s: $("#es").value, a: am, n: $("#en").value.trim() }); try { localStorage.setItem("ea-log", JSON.stringify(L)) } catch (x) { } $("#ea").value = ""; $("#en").value = ""; $("#elog").innerHTML = elogHTML() }
+      else if (a === "idel") { const L = elog(); L.splice(+m.dataset.v, 1); try { localStorage.setItem("ea-log", JSON.stringify(L)) } catch (x) { } $("#elog").innerHTML = elogHTML() }
+    });
+
+    /* ============ v9: project journey, class to national ============ */
+    const JOURNEY = [
+      { t: "Class", g: "Turn one real problem into a working prototype and show it to your class.", p: "A photo or short video of the prototype, and 3 classmate comments.", l: [["PBLWorks", "https://www.pblworks.org/what-is-pbl"], ["Scratch", "https://scratch.mit.edu/"]] },
+      { t: "School", g: "Exhibit at the school with a poster and a 2 minute demo. Improve it from the feedback.", p: "A poster, a demo video and a list of what you changed after feedback.", i: 0 },
+      { t: "District", g: "Apply through your school to district level exhibitions and idea schemes. Dates change every year, so ask early.", p: "A 2 page project report, a working model and a one line problem statement.", i: 0 },
+      { t: "State", g: "Strengthen the idea with real user testing and better build quality.", p: "Test results from at least 5 users and a cleaner, safer prototype.", i: 1 },
+      { t: "National", g: "Show something new or clearly better. Document it like a small research project.", p: "Full documentation, cost, safety notes and a mentor’s review of the idea.", i: 2 },
+      { t: "International", g: "Prepare an English summary and a short video so people anywhere can understand it.", p: "English abstract, demo video and a clear team story.", i: 3 }
+    ];
+    const jrDone = () => new Set(JSON.parse(store.get("da-journey") || "[]"));
+    const journeyHTML = () => { const d = jrDone(), next = JOURNEY.findIndex((_, i) => !d.has(i)); return `<h2>Project journey: class to national</h2><p class="sub">Move one project up one level at a time. Tick a level when your project has really been there. ${next < 0 ? "All levels reached." : "Next level: <b>" + JOURNEY[next].t + "</b>."}</p>` + JOURNEY.map((x, i) => `<div class="stage"><h3>${i + 1} · ${x.t}</h3><p>${esc(x.g)}</p><div class="duty"><b>Prepare:</b> ${esc(x.p)}</div><div class="chips">${links(x.l || LADDER[x.i].l.slice(0, 3))}<label class="chip"><input type="checkbox" data-jr="${i}" ${d.has(i) ? "checked" : ""}> Reached</label></div></div>`).join("") };
+    document.addEventListener("change", e => { const c = e.target.closest("[data-jr]"); if (!c) return; const s = jrDone(); c.checked ? s.add(+c.dataset.jr) : s.delete(+c.dataset.jr); store.set("da-journey", JSON.stringify([...s])) });
     const views = {
+      earn() {
+        return `<h1>Learn → Earn</h1><p class="sub">Income comes from proof. Learn a skill, show a small result, then offer it. No income is guaranteed: start with one small paid job and one happy client.</p>
+  <h2>Six ways to earn while you learn</h2>${EARN.map((x, i) => `<div class="stage"><h3>${i + 1} · ${esc(x.t)}</h3><p class="mut">Start: ${esc(x.when)}</p><p>${esc(x.what)}</p><div class="duty"><b>Proof to show:</b> ${esc(x.proof)}</div><div class="chips">${links(x.l)}</div></div>`).join("")}
+  <h2>Rate calculator</h2><div class="fm">${F("et", "Target income per month (₹)", 20000)}${F("eh", "Billable hours per month", 60)}${F("ef", "Platform fee and tax (%) assumed", 20)}</div><button class="b pri" data-ea="rate">Work out my rate</button><div id="eo"></div>
+  <h2>Income tracker</h2><div class="fm"><label>Source<select id="es">${EARN.map(x => `<option>${esc(x.t)}</option>`).join("")}</select></label>${F("ea", "Amount (₹)", "")}<label>Note<input id="en"></label></div><button class="b pri" data-ea="isave">Add payment</button><div id="elog">${elogHTML()}</div><p class="mut">Saved in your browser only. Keep real accounts in your Sheet.</p>
+  <h2>Proposal template</h2><pre class="mp0">${esc(PROPOSAL)}</pre><button class="b" data-m="copy" data-v="${esc(PROPOSAL)}">⧉ Copy template</button>
+  <h2>Skills that unlock paid work</h2><table class="tb"><tr><th>When you can do this</th><th>You can offer</th></tr><tr><td>Spreadsheets</td><td>Data cleaning, Sheets dashboards</td></tr><tr><td>Python and pandas</td><td>Cleaning scripts, simple automation</td></tr><tr><td>SQL</td><td>Reports for small businesses</td></tr><tr><td>Charts and Looker Studio</td><td>Dashboards</td></tr><tr><td>Teaching skills</td><td>Tutoring, workshops, content</td></tr></table>`
+      },
       markets() {
         const T = [["an", "Analyse"], ["sip", "SIP planner"], ["ipo", "IPO check"], ["rk", "Intraday risk"], ["fd", "Mutual funds"], ["it", "IT world"], ["jr", "Journal"], ["mm", "MarketMind-AI"]];
         return `<h1>Markets lab</h1><p class="sub">Train an analytical mind with Indian market and IT-world data. Educational analysis, not investment advice. Markets carry risk of loss. Full app: <a href="https://khanriyazi.github.io/MarketMind-AI/" target="_blank" rel="noopener">MarketMind-AI ↗</a></p>
@@ -1207,7 +1344,7 @@ const LIB = [
   <div class="stage"><h3>Day ${p.d} · ${esc(p.name)}</h3><p class="mut">Week ${p.week}${p.weekly ? " · review day" : ""}${p.d === t ? " · today" : ""}</p>${p.tasks.map(x => `<div class="task"><b>${esc(x[0])}</b><br>${esc(x[1])}<div class="chips" style="margin-top:6px">${lk(x[2])}</div></div>`).join("")}<div class="chips"><button class="b pri" data-pd="${p.d}">${dn.has(p.d) ? "↩ Mark not done" : "✓ Mark day done"}</button>${p.d > 1 ? `<a class="b" href="#/plan/${p.d - 1}">← Day ${p.d - 1}</a>` : ""}${p.d < 90 ? `<a class="b" href="#/plan/${p.d + 1}">Day ${p.d + 1} →</a>` : ""}</div></div>
   <p class="mut">Missed a day? Do not restart. Open the next square and continue. The streak is a game, the skill is the goal.</p>`
       },
-      map() { return `<h1>Data analyst mind map</h1><p class="sub">Eight skill branches. Tap a branch to see its best links below.</p>${mindmap()}${mmPanel()}` },
+      map() { return `<h1>Data analyst mind map</h1><p class="sub">Nine branches. Tap one to see its best links. The last branch is the Google certificate track.</p>${mindmap()}${mmList()}${mmPanel()}` },
       library() {
         return `<h1>Library</h1><p class="sub">Courses, YouTube channels, blogs, practice sites, datasets and books. Filter, search, open.</p><input class="big" id="lq" type="search" placeholder="Search: sql, pandas, Kaggle, video…" aria-label="Search library"><div class="chips">${KINDS.map(k => `<button class="chip ${k === libK ? "on" : ""}" data-lk="${k}">${k}</button>`).join("")}</div><p class="mut" id="lc">${LIB.length} resources</p><div class="grid">${LIB.map(rcard).join("")}</div>`
       },
@@ -1245,7 +1382,7 @@ const LIB = [
         const rows = data.filter(matches).sort((a, b) => score(b) - score(a));
         return `<h1>Priority</h1><p class="sub">My must-see projects, highest score first.</p><div class="grid">${rows.map(card).join("") || '<p class="mut">No projects match.</p>'}</div>`
       },
-      stem() { return `<h1>STEM training</h1><p class="sub">What I teach and build, with my current depth in each track.</p><div class="grid">${STEM.map(x => `<div class="kpi"><b style="font-size:17px;font-weight:500">${x.t}</b><span>${x.d}</span><div class="pbar"><i style="width:${x.p}%"></i></div><span>${x.p}% depth</span></div>`).join("")}</div><h2>STEM projects</h2><div class="grid">${data.filter(r => r.cat === "STEM").map(card).join("") || '<p class="mut">Set category = STEM on a project row in your Google Sheet.</p>'}</div><h2>STEM ladder: district to international</h2><p class="sub">Know every level so you can guide students upward. Dates and rules change each year, so always confirm on the official site.</p>${LADDER.map(x => `<div class="lv"><h3>${esc(x.lv)}</h3><p>${esc(x.d)}</p><div class="chips">${links(x.l)}</div></div>`).join("")}<h2>What the National Education Policy 2020 asks of STEM teaching</h2><ul>${NEP.map(x => `<li>${esc(x)}</li>`).join("")}</ul><div class="chips"><a class="chip" href="https://www.education.gov.in/nep/about-nep" target="_blank" rel="noopener">Read about NEP 2020</a></div>` },
+      stem() { return `<h1>STEM training</h1><p class="sub">What I teach and build, with my current depth in each track.</p><div class="grid">${STEM.map(x => `<div class="kpi"><b style="font-size:17px;font-weight:500">${x.t}</b><span>${x.d}</span><div class="pbar"><i style="width:${x.p}%"></i></div><span>${x.p}% depth</span></div>`).join("")}</div><h2>STEM projects</h2><div class="grid">${data.filter(r => r.cat === "STEM").map(card).join("") || '<p class="mut">Set category = STEM on a project row in your Google Sheet.</p>'}</div>${journeyHTML()}<h2>STEM ladder: district to international</h2><p class="sub">Know every level so you can guide students upward. Dates and rules change each year, so always confirm on the official site.</p>${LADDER.map(x => `<div class="lv"><h3>${esc(x.lv)}</h3><p>${esc(x.d)}</p><div class="chips">${links(x.l)}</div></div>`).join("")}<h2>What the National Education Policy 2020 asks of STEM teaching</h2><ul>${NEP.map(x => `<li>${esc(x)}</li>`).join("")}</ul><div class="chips"><a class="chip" href="https://www.education.gov.in/nep/about-nep" target="_blank" rel="noopener">Read about NEP 2020</a></div>` },
       learn() {
         const link = (u, l) => safe(u) ? `<a class="b pri" data-act="repo" href="${esc(u)}" target="_blank" rel="noopener">${l}</a>` : "";
         const box = (t, sub, btns) => `<div class="kpi"><b style="font-size:16px;font-weight:500">${esc(t)}</b><span>${esc(sub)}</span><div class="chips">${btns}</div></div>`;
@@ -1258,7 +1395,7 @@ const LIB = [
       },
       media() { return `<h1>Media</h1><p class="sub">Photos from training, workshops and events. Tap Zoom to view full size.</p><div class="grid">${MEDIA.map((m, i) => tile(m, i, "m")).join("")}</div>` },
       certs() { return `<h1>Certificates</h1><p class="sub">Verified learning. Each card can zoom, verify and copy the certificate ID.</p><div class="grid">${CERTS.map((m, i) => tile(m, i, "c")).join("")}</div>` },
-      connect() { return `<h1>Connect</h1><p class="sub">Find me, follow my work, or hire me for training.</p><p class="mut">More: <a href="#/media">Media</a> · <a href="#/certs">Certificates</a> · <a href="#/priority">Projects by priority</a>${SHEET_URL ? ` · <a href="${esc(SHEET_URL)}" target="_blank" rel="noopener">Google Sheet ↗</a>` : ""}</p><div class="soc">${SOCIAL.map(x => `<div class="kpi"><b style="font-size:17px;font-weight:500">${x[1]} ${x[0]}</b><span>${x[2].replace("https://", "")}</span><div class="chips"><a class="b pri" data-act="repo" href="${x[2]}" target="_blank" rel="noopener">Open</a><button class="b flat" data-act="copy" data-v="${x[2]}">⧉ Copy</button></div></div>`).join("")}<div class="kpi"><b style="font-size:17px;font-weight:500">📄 Resume</b><span>PDF, updated regularly</span><div class="chips"><a class="b pri" data-act="repo" href="resume/Rizwan-Ali-Resume.pdf" target="_blank" rel="noopener">View</a><a class="b flat" data-act="repo" href="resume/Rizwan-Ali-Resume.pdf" download>Download</a></div></div></div>` },
+      connect() { return `<h1>Connect</h1><p class="sub">Find me, follow my work, or hire me for training.</p><p class="mut">More: <a href="#/media">Media</a> · <a href="#/certs">Certificates</a> · <a href="#/priority">Projects by priority</a> · <a href="resume/Rizwan-Ali-Resume.pdf" target="_blank" rel="noopener">Resume (PDF)</a>${SHEET_URL ? ` · <a href="${esc(SHEET_URL)}" target="_blank" rel="noopener">Google Sheet ↗</a>` : ""}</p><div class="soc">${SOCIAL.map(x => `<div class="kpi"><b style="font-size:17px;font-weight:500">${x[1]} ${x[0]}</b><span>${x[2].replace("https://", "")}</span><div class="chips"><a class="b pri" data-act="repo" href="${x[2]}" target="_blank" rel="noopener">Open</a><button class="b flat" data-act="copy" data-v="${x[2]}">⧉ Copy</button></div></div>`).join("")}<div class="kpi"><b style="font-size:17px;font-weight:500">📄 Resume</b><span>PDF, updated regularly</span><div class="chips"><a class="b pri" data-act="repo" href="resume/Rizwan-Ali-Resume.pdf" target="_blank" rel="noopener">View</a><a class="b flat" data-act="repo" href="resume/Rizwan-Ali-Resume.pdf" download>Download</a></div></div></div>` },
       p(name) {
         const r = find(name); if (!r) return '<h1>Not found</h1><a href="#/home">Back home</a>';
         const body = {
