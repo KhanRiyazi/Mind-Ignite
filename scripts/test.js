@@ -23,7 +23,7 @@ const w = dom.window, d = w.document, errs = []; w.addEventListener("error", e =
 const wait = ms => new Promise(r => setTimeout(r, ms));
 (async () => {
   await wait(400);
-  const pages = ["home", "plan", "map", "library", "markets", "earn", "stem", "timeline", "path", "analytics", "connect", "media", "certs", "p/agentic-ai-dashboard"];
+  const pages = ["home", "plan", "map", "library", "markets", "earn", "dream", "stem", "timeline", "path", "analytics", "connect", "media", "certs", "p/agentic-ai-dashboard"];
   for (const p of pages) {
     w.location.hash = "#/" + p; await wait(60);
     const view = d.querySelector("#view");
@@ -41,8 +41,13 @@ const wait = ms => new Promise(r => setTimeout(r, ms));
   ok(!!d.querySelector(".jv .reactor"), "hero keeps the spinning circle");
   ok(!!d.querySelector(".prof .yv .yp") && /embed\//.test(scripts), "profile card has the YouTube video where the resume button was");
   ok(!d.querySelector("#rs") && !d.querySelector(".top a[href*=resume]"), "no Resume button in the top bar");
-  ok(d.querySelectorAll("#rail .rh").length === 3 && [...d.querySelectorAll("#rail .rh")].map(x => x.textContent.split(" ")[0]).join() === "Baseline,Midline,Endline", "side nav has Baseline, Midline and Endline sections");
-  ok([...d.querySelectorAll("#rail a")].every(a => !a.classList.contains("b") && !a.querySelector("button")), "side nav items are plain links, not buttons");
+  ok([...d.querySelectorAll("#rail .rs")].map(x => x.querySelector("b").textContent).join() === "Baseline,Midline,Endline", "side nav has three buttons: Baseline, Midline, Endline");
+  ok([...d.querySelectorAll("#rail a")].every(a => !a.classList.contains("b") && !a.querySelector("button")) && [...d.querySelectorAll("#rail button")].every(b => !b.querySelector("a, button")), "nav links are plain links and are not nested inside buttons");
+  ok(!d.querySelector("#q") && !d.querySelector(".top input"), "top bar has no search box");
+  const secs = () => [...d.querySelectorAll("#rail .rsec")].map(x => x.classList.contains("open") ? 1 : 0).join("");
+  ok(secs() === "100", "Baseline is open on the home page");
+  d.querySelectorAll("#rail .rs")[1].click(); ok(secs() === "010", "clicking Midline opens it and closes Baseline");
+  d.querySelectorAll("#rail .rs")[1].click(); ok(secs() === "000", "clicking an open section collapses it");
   w.location.hash = "#/stem"; await wait(60);
   ok(d.querySelectorAll("#view [data-jr]").length === 6, "STEM page has the 6-level project journey (class to international)");
   w.location.hash = "#/map"; await wait(60); d.querySelector('.mml [data-mm="8"]').click(); await wait(60);

@@ -21,6 +21,19 @@ const widths = [320, 360, 375, 414, 768];
     const ws = await page.evaluate(() => { const r = document.querySelector(".acts3"); return r ? [...r.children].map(c => Math.round(c.getBoundingClientRect().width)) : [] });
     const eq = ws.length === 3 && Math.max(...ws) - Math.min(...ws) <= 1; if (!eq) failed++;
     console.log((eq ? "PASS " : "FAIL ") + `${w}px Metadata/Repo/Live buttons equal width (${ws.join(", ")})`);
+    await page.evaluate(() => { location.hash = "#/home" }); await page.waitForTimeout(150);
+    const th = await page.evaluate(() => Math.round(document.querySelector(".top").getBoundingClientRect().height));
+    if (th > 48) failed++; console.log((th <= 48 ? "PASS " : "FAIL ") + `${w}px top bar is thin (${th}px)`);
+    if (w <= 820) {
+      const rb = await page.evaluate(() => { const r = document.querySelector("#rail").getBoundingClientRect(); return { b: Math.round(r.bottom), t: Math.round(r.top), h: innerHeight } });
+      const atBottom = rb.b >= rb.h - 1 && rb.t > rb.h * 0.7; if (!atBottom) failed++;
+      console.log((atBottom ? "PASS " : "FAIL ") + `${w}px menu bar sits at the bottom of the screen (top ${rb.t}, bottom ${rb.b}, screen ${rb.h})`);
+      await page.click("#rail .rs >> nth=1"); await page.waitForTimeout(150);
+      const sh = await page.evaluate(() => { const g = document.querySelector(".rsec.open .rg"); if (!g) return null; const r = g.getBoundingClientRect(); return { l: r.left, rt: r.right, vw: document.documentElement.clientWidth, n: g.querySelectorAll("a").length } });
+      const okSheet = sh && sh.l >= 0 && sh.rt <= sh.vw && sh.n === 3; if (!okSheet) failed++;
+      console.log((okSheet ? "PASS " : "FAIL ") + `${w}px Midline opens a sheet with 3 pages inside the screen`);
+      await page.click("#rail .rs >> nth=1"); await page.waitForTimeout(100);
+    }
     if (errs.length) { failed++; console.log("FAIL runtime errors at " + w + ": " + errs.join("; ")) }
     await page.close();
   }

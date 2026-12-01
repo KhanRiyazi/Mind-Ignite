@@ -11,11 +11,12 @@ A single page website built by **Rizwan Ali**, STEM trainer in Lucknow. It does 
 Live site: https://khanriyazi.in · GitHub: https://github.com/KhanRiyazi · LinkedIn: https://www.linkedin.com/in/rizwan-ali-389660156/ · Kaggle: https://www.kaggle.com/affiliatemath · YouTube: https://www.youtube.com/@ThisOne-007
 
 ## Pages
-The side menu has three LMS sections: **Baseline** (Home, Day by day, Mind map, Library), **Midline** (Markets, Projects, Analytics) and **Endline** (STEM, Founder path, Earn, Connect). The Home hero shows which phase of the 90 days you are in.
+The side menu is three expandable buttons: **Baseline · Learn** (Home, Dream project, Day by day, Mind map, Library), **Midline · Practice** (Markets, Projects, Analytics) and **Endline · Prove and earn** (STEM, Founder path, Earn, Connect). The page you are on opens its section automatically. On phones the three buttons sit at the bottom and open a sheet of pages. The top bar is a thin strip with the logo, your phase and the theme toggle. There is no search box.
 
 | Page | What it gives you |
 |---|---|
-| Home | Command-deck hero, profile, KPIs, top projects |
+| Home | Command-deck hero, the three phase cards (Baseline, Midline, Endline) with progress, your dream project card, profile and video, KPIs, top projects |
+| **Dream project** | Seven plain questions (problem, who, solution, proof, next level, first earning idea) that build a live one-line pitch. Saved in your browser |
 | **Day by day** | 90 day plan generated from the library. Start date, progress heatmap, streak, daily Learn / Do / Reflect tasks, weekly review |
 | **Mind map** | 9 branches: Spreadsheets, Python, pandas, SQL, Statistics, Visualization, Projects, Career and **Certificates** (the five Google Career Certificates from Grow with Google India in a suggested order, tied to the 90 day plan, with a build task after each one). On phones the map becomes a tap list |
 | **Library** | Courses, YouTube channels, blogs, practice sites, datasets, books. Filter by type, search by word |
@@ -75,8 +76,8 @@ Every push and pull request runs **CI**: `npm test` opens the site in a simulate
 - the page script has no syntax errors and no local file is missing,
 - every page renders (home, plan, map, library, markets, STEM, projects, path, analytics, connect, media, certificates, project detail),
 - there are **no buttons inside buttons or links**,
-- navigation stays at 12 items or fewer and the hero keeps 3 buttons or fewer,
-- **mobile:** a real Chromium browser opens every page at 320, 360, 375, 414 and 768 px wide and fails the build if anything scrolls sideways.
+- navigation stays at 12 links or fewer, the side menu is exactly three section buttons, there is no search box, and the hero keeps 3 buttons or fewer,
+- **mobile:** a real Chromium browser opens every page at 320, 360, 375, 414 and 768 px wide and fails the build if anything scrolls sideways, if the top bar is not thin, if the phone menu is not at the bottom, or if the three card buttons are not equal width.
 
 Only when both test jobs pass and the push is on `main`, **CD** publishes the site to GitHub Pages. A pull request is tested but never deployed. A weekly job (`links.yml`) checks every link in the repo.
 
